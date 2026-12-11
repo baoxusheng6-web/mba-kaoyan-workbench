@@ -1787,10 +1787,23 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
     });
   })();
 
-  // 无 SDK 降级
+  // 无 SDK 降级（静态托管版：GitHub Pages 等，无数据库）
   if (!db) {
+    var STATIC_OPTS = {
+      '备考模块': ['词汇', '长难句', '阅读', '新题型', '完形', '翻译', '写作', '管综数学', '管综逻辑', '管综写作'],
+      '任务类型': ['学习', '复习', '练习', '背诵', '模考', '纠错'],
+      '状态': ['待开始', '进行中', '已完成'],
+      '优先级': ['高', '中', '低']
+    };
+    for (var so in STATIC_OPTS) {
+      if (!Object.prototype.hasOwnProperty.call(STATIC_OPTS, so)) continue;
+      var arr = STATIC_OPTS[so], list = [];
+      for (var si = 0; si < arr.length; si++) list.push({ id: arr[si], text: arr[si] });
+      SCHEMA_OPTIONS[so] = list;
+    }
+    try { renderSelectOptions(); } catch (e) {}
     stateBox.style.display = 'block';
-    stateBox.textContent = '当前环境未加载数据服务，页面以静态布局展示。';
+    stateBox.textContent = '静态托管版：真题、五段式详解、写作精讲与考前押题均可完整使用；任务清单与学习进度记录需在 WorkBuddy 版中使用。';
     return;
   }
 
