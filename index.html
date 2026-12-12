@@ -1751,17 +1751,20 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       if (st) {
         var narrow = (window.innerWidth || 999) < 480;
         if (state === 'playing') {
-          st.textContent = seq.length > 1
-            ? (narrow ? (Math.min(seqIdx + 1, seq.length) + '/' + seq.length)
-                      : ('朗读中 ' + Math.min(seqIdx + 1, seq.length) + '/' + seq.length))
+          var sn = (seq[seqIdx] && seq[seqIdx].sn) || 1;
+          if (sn > SENT_TOTAL) sn = SENT_TOTAL;
+          st.textContent = SENT_TOTAL > 1
+            ? (narrow ? (sn + '/' + SENT_TOTAL) : ('朗读中 ' + sn + '/' + SENT_TOTAL))
             : (narrow ? '朗读' : '朗读中');
         } else { st.textContent = state === 'paused' ? '已暂停' : (narrow ? '待读' : '未朗读'); }
       }
     }
-    /* ===== v20: 逐句朗读 + 句间停顿 + 语速档位 =====
-       1) 句末切分，每句单独发声，句间留白 0.42s、段间留白 0.9s，听感接近有声书；
-       2) 语速三档 0.75 / 0.90 / 1.10：Web Speech 用 rate，在线通道用 playbackRate；
-          百度接口的 spd 只有「1-3 正常 / 4-5 快」两档，英文无法再慢，故靠播放速率降速。 */
+    /* ===== v21: 句内意群切分（换气停顿）+ 语速档位 =====
+       v20 是「整句一次合成」，长句只能一口气读完，没有换气点，听着跟不上。
+       v21 按意群（逗号/顿号/分号/冒号等自然气口）再把句子切成小片，
+       每片单独发声，片间留 140–260ms 的换气停顿；句末 400ms、段末 800ms。
+       语速三档 0.75 / 0.90 / 1.10：Web Speech 用 rate，在线通道用 playbackRate；
+       百度接口的 spd 只有「1-3 正常 / 4-5 快」两档，英文无法再慢，故靠播放速率降速。 */
     var RATES = [0.75, 0.9, 1.1];
     var RATE_TXT = ['慢速', '标准', '快速'];
     var rateIdx = 1;
@@ -1769,9 +1772,12 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       var _ri = parseInt(localStorage.getItem('gz_rate_idx'), 10);
       if (_ri >= 0 && _ri < RATES.length) rateIdx = _ri;
     } catch (e) {}
-    var PAD_SENT = 420, PAD_PARA = 900;
+    var PAD_SENT = 450, PAD_PARA = 850;      /* 句末、段末停顿 */
+    var PAD_BREATH = 220;                    /* 逗号等常规换气 */
+    var PAD_BREATH_MINOR = 180;              /* 顿号，最短 */
+    var PAD_BREATH_MAJOR = 300;              /* 分号、冒号、破折号 */
 
-    var seq = [], seqIdx = 0, segFail = 0, onlineOn = false, onlineTold = false;
+    var seq = [], seqIdx = 0, SENT_TOTAL = 0, segFail = 0, onlineOn = false, onlineTold = false;
     var audioBuf = {}, gapTimer = null, gapNext = -1;
     var spGen = 0, spTimer = null, spGapIdx = -1;
 
@@ -1779,34 +1785,62 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
     function rateNow() { return RATES[rateIdx]; }
     function rateLabel() { return RATES[rateIdx].toFixed(2).replace(/0$/, '') + '×'; }
 
-    /* 超长句在逗号处二次切分，避免一口气读不完 */
-    function cutLong(s, max, softMin) {
-      var out = [], buf = '', i, c, sp;
+    /* 意群切分：只在标点处断开，中文一片 10–34 字、英文一片约 4–16 词。
+       片太小（如「首先，」）会和下一片合并，避免碎成一两个字。 */
+    /* 只在连词/从属连词前断气：介词前断会切出「attend / on the date」这种半截短语 */
+    var EN_BREAK = /\s(?:and|but|or|so|yet|because|although|though|which|that|who|whom|whose|while|when|where|if|unless|after|before|since|as|than)\s/gi;
+    function chopBreath(s) {
+      var zh = /[\u3400-\u9fff]/.test(s);
+      /* 中文一片 12–36 字（约 3–8 秒，正好一口气）；英文 120 字符（约 20 词）是一个人一口气的常规长度 */
+      var min = zh ? 12 : 28, max = zh ? 36 : 120;
+      var out = [], buf = '', i, c, sp, best, m, lastIdx;
       for (i = 0; i < s.length; i++) {
         c = s.charAt(i); buf += c;
-        if (/[，,、：:]/.test(c) && buf.length >= softMin) { out.push(buf.trim()); buf = ''; continue; }
+        if (/[，,、；;：:]/.test(c) && buf.length >= min) { out.push(buf.trim()); buf = ''; continue; }
         if (buf.length >= max) {
-          /* 英文不能从单词中间切断：回退到最近的空格 */
-          sp = buf.lastIndexOf(' ');
-          if (sp >= 20) { out.push(buf.slice(0, sp).trim()); buf = buf.slice(sp + 1); }
+          if (zh) { out.push(buf.trim()); buf = ''; continue; }
+          /* 英文：优先在连词/介词前断开（意群自然边界），其次退到最近的空格 */
+          best = -1; lastIdx = -1; EN_BREAK.lastIndex = 0;
+          while ((m = EN_BREAK.exec(buf)) !== null) {
+            lastIdx = m.index + 1;
+            /* 断点前至少 min 个字符、断点后至少 18 个字符，避免留下孤零零的短尾巴 */
+            if (m.index >= min && (buf.length - (m.index + 1)) >= 18) best = m.index + 1;
+          }
+          sp = best > 0 ? best : (lastIdx > 0 ? lastIdx : buf.lastIndexOf(' '));
+          if (sp >= 20) { out.push(buf.slice(0, sp).trim()); buf = buf.slice(sp); }
           else { out.push(buf.trim()); buf = ''; }
         }
       }
       if (buf.trim()) out.push(buf.trim());
       return out;
     }
+    /* 片尾标点决定这一片之后歇多久 */
+    function gapAfterChunk(t, sentEnd, paraEnd) {
+      if (paraEnd) return PAD_PARA;
+      if (sentEnd) return PAD_SENT;
+      var last = t.charAt(t.length - 1);
+      if (last === '、') return PAD_BREATH_MINOR;
+      if (/[；;：:—–]/.test(last)) return PAD_BREATH_MAJOR;
+      return PAD_BREATH;
+    }
+    /* 换气停顿用固定时长：不随语速缩放，快慢档的呼吸感都可预期 */
+    function gapOf(i) {
+      return (seq[i] && seq[i].g != null) ? seq[i].g : PAD_SENT;
+    }
 
-    /* 分句：句末标点切分；空行视为段落边界（停顿更长） */
+    /* 分句 → 再按意群切片。
+       返回 [{t: 片文本, sn: 第几句（用于进度）, g: 这片之后歇多少毫秒}] */
     var ABBR = /(?:^|\s)(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|etc|No)\.$/i;
     function splitSentences(text) {
       var raw = String(text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
-      var paras = raw.split(/\n+/), out = [], pi, si, c, buf, sent, fine, end;
+      var paras = raw.split(/\n+/), out = [], pi, si, ci, c, buf, sent, chunks, sn = 0;
       for (pi = 0; pi < paras.length; pi++) {
         var p = paras[pi].trim();
         if (!p) continue;
         buf = ''; sent = [];
         for (si = 0; si < p.length; si++) {
-          c = p.charAt(si); buf += c; end = false;
+          var end = false;
+          c = p.charAt(si); buf += c;
           if (/[。！？；…]/.test(c)) end = true;
           else if (/[.!?;]/.test(c) && (si === p.length - 1 || /[\s"'”’)]/.test(p.charAt(si + 1)))) {
             if (c !== '.' || !ABBR.test(buf)) end = true;
@@ -1814,15 +1848,22 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
           if (end) { if (buf.trim()) sent.push(buf.trim()); buf = ''; }
         }
         if (buf.trim()) sent.push(buf.trim());
-        fine = [];
         for (si = 0; si < sent.length; si++) {
-          /* 整句优先完整朗读；只有超长句（中文 90 字 / 英文 240 字符）才在逗号处再切 */
-          var _zh = /[\u3400-\u9fff]/.test(sent[si]);
-          fine = fine.concat(cutLong(sent[si], _zh ? 90 : 240, _zh ? 40 : 110));
+          sn++;
+          chunks = chopBreath(sent[si]);
+          for (ci = 0; ci < chunks.length; ci++) {
+            out.push({
+              t: chunks[ci],
+              sn: sn,
+              g: gapAfterChunk(chunks[ci], ci === chunks.length - 1, false)
+            });
+          }
         }
-        for (si = 0; si < fine.length; si++) out.push({ t: fine[si], para: (si === fine.length - 1) });
+        /* 段末那片歇最长 */
+        if (out.length) out[out.length - 1].g = PAD_PARA;
       }
-      if (!out.length && raw) out.push({ t: raw, para: true });
+      if (!out.length && raw) out.push({ t: raw, sn: 1, g: PAD_PARA });
+      SENT_TOTAL = sn || 1;
       return out;
     }
 
@@ -1897,7 +1938,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
         gapTimer = setTimeout(function () {
           gapTimer = null; gapNext = -1;
           playSegAt(i + 1);
-        }, seq[i].para ? PAD_PARA : PAD_SENT);
+        }, gapOf(i));
         syncBar();
       };
       a.onerror = function () {
@@ -1908,9 +1949,17 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       };
       try { a.playbackRate = rateNow(); } catch (e) {}
       try { a.currentTime = 0; } catch (e) {}
+      /* 释放已播过的音频，长文不至于堆几十个 Audio 元素 */
+      for (var _k in audioBuf) {
+        if (audioBuf.hasOwnProperty(_k) && Number(_k) < i - 1) {
+          try { audioBuf[_k].pause(); } catch (e) {}
+          delete audioBuf[_k];
+        }
+      }
       var p = a.play();
       if (p && p.catch) p.catch(autoBlocked);
-      prefetchSeg(i + 1);   /* 当前句一开播就预取下一句（首包实测约 0.55s） */
+      /* 一片只有两三秒，必须提前两拍预取（首包实测约 0.55s） */
+      prefetchSeg(i + 1); prefetchSeg(i + 2);
       syncBar();
     }
 
@@ -1943,7 +1992,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
         spTimer = setTimeout(function () {
           spGapIdx = -1;
           speakSeqAt(gen, i + 1);
-        }, item.para ? PAD_PARA : PAD_SENT);
+        }, gapOf(i));
         syncBar();
       };
       u.onerror = function (e) {
@@ -2021,7 +2070,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       onlineOn = false;
       onlineClear();
       if (synth) { try { synth.cancel(); } catch (e) {} }
-      state = 'idle'; curText = ''; curBtn = null; seq = []; seqIdx = 0;
+      state = 'idle'; curText = ''; curBtn = null; seq = []; seqIdx = 0; SENT_TOTAL = 0;
       resetButtons(); syncBar();
     }
     function renderRate() {
@@ -2277,7 +2326,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '20';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '21';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
