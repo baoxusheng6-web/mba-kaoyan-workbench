@@ -1572,7 +1572,44 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var Player = (function () {
     var synth = window.speechSynthesis;
     var state = 'idle', curText = '', curBtn = null, utt = null;
+    var voices = [], started = false, lastText = '', lastBtn = null;
     var selectors = '.speak,.essay-read,#speak-all';
+
+    // 中文内容用 zh-CN，英文用 en-US；按文本自动判定
+    function isCJK(t) { return /[\u3400-\u9fff]/.test(t || ''); }
+    function refreshVoices() {
+      try { voices = (synth && synth.getVoices) ? (synth.getVoices() || []) : []; } catch (e) { voices = []; }
+    }
+    refreshVoices();
+    if (synth && 'onvoiceschanged' in synth) {
+      synth.onvoiceschanged = function () { refreshVoices(); };
+    }
+    function pickVoice(text) {
+      refreshVoices();
+      var want = isCJK(text) ? /^zh/i : /^en/i;
+      var i;
+      for (i = 0; i < voices.length; i++) { if (want.test(voices[i].lang || '')) return voices[i]; }
+      return null;
+    }
+    // 内置浏览器检测：这些环境大多直接不支持 Web Speech
+    function envHint() {
+      var ua = (navigator.userAgent || '');
+      if (/MicroMessenger/i.test(ua)) return '微信内置浏览器不支持系统朗读，请点右上角 ··· → 在浏览器打开后重试';
+      if (/Weibo/i.test(ua)) return '微博内置浏览器不支持系统朗读，请用系统浏览器打开';
+      if (/\bQQ\//i.test(ua) && !/MQQBrowser/i.test(ua)) return 'QQ 内置浏览器不支持系统朗读，请用系统浏览器打开';
+      return '';
+    }
+    function errMsg(code) {
+      var zh = isCJK(curText);
+      if (code === 'not-allowed') return '浏览器拦截了朗读，请先点一下页面空白处再点朗读';
+      if (code === 'audio-busy') return '音频被其他应用占用，请先关闭音乐或通话';
+      if (code === 'language-unavailable' || code === 'voice-unavailable') {
+        return '手机未安装' + (zh ? '中文' : '英文') + '语音包，请在「设置 → 无障碍 → 文字转语音」中安装';
+      }
+      if (code === 'network') return '语音包需要联网下载，请检查网络后重试';
+      if (code === 'synthesis-failed' || code === 'synthesis-unavailable') return '系统语音引擎启动失败，请重试或换用 Chrome / Safari';
+      return '朗读失败（' + (code || '未知原因') + '），请换用系统浏览器再试';
+    }
     function original(b) {
       if (!b.dataset.orig) b.dataset.orig = b.textContent;
       return b.dataset.orig;
@@ -1599,23 +1636,57 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       if (st) st.textContent = state === 'playing' ? '朗读中' : state === 'paused' ? '已暂停' : '未朗读';
     }
     function speak(text, btn) {
-      if (!synth || !text) { toast('当前浏览器不支持朗读'); return; }
+      if (!text) return;
+      var hint = envHint();
+      if (!synth || !window.SpeechSynthesisUtterance) {
+        toast(hint || '当前浏览器不支持系统朗读，请用 Chrome / Safari 打开');
+        return;
+      }
+      // iOS：必须在用户手势内恢复音频上下文，否则 speak 静默失败
+      try { if (synth.paused) synth.resume(); } catch (e) {}
       if (state === 'paused' && curText === text) {
         synth.resume(); state = 'playing'; resetButtons(); mark(btn, '暂停'); syncBar(); return;
       }
-      synth.cancel();
-      curText = text; curBtn = btn || null; state = 'playing';
-      utt = new SpeechSynthesisUtterance(text);
-      utt.lang = 'en-US'; utt.rate = 0.9;
-      utt.onend = function () { state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar(); };
-      utt.onerror = function () { state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar(); };
-      synth.speak(utt);
+      curText = text; curBtn = btn || null; lastText = text; lastBtn = btn || null;
+      state = 'playing'; started = false;
       resetButtons(); mark(btn, '暂停'); syncBar();
+      if (hint) toast(hint);
+      if (synth.speaking || synth.pending) { synth.cancel(); }
+
+      var go = function () {
+        utt = new SpeechSynthesisUtterance(text);
+        var v = pickVoice(text);
+        if (v) { utt.voice = v; utt.lang = v.lang; } else { utt.lang = isCJK(text) ? 'zh-CN' : 'en-US'; }
+        utt.rate = isCJK(text) ? 1.0 : 0.9;
+        utt.onstart = function () { started = true; };
+        utt.onend = function () { state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar(); };
+        utt.onerror = function (e) {
+          state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar();
+          var code = (e && e.error) || '';
+          if (code === 'interrupted' || code === 'canceled') return;
+          toast(errMsg(code));
+        };
+        try { synth.speak(utt); } catch (err) {
+          state = 'idle'; resetButtons(); syncBar();
+          toast('朗读调用失败：' + ((err && err.message) || '未知错误'));
+          return;
+        }
+        // 看门狗：800ms 内引擎没有真正开始发声，说明被系统或浏览器拦下
+        setTimeout(function () {
+          if (!started && state === 'playing') {
+            toast(hint || '系统没有发出声音：请确认手机未处于静音模式，并检查是否装有语音包；也可换用 Chrome / Safari');
+          }
+        }, 800);
+      };
+
+      // iOS 已知缺陷：cancel 与 speak 同步连续调用会丢弃第一句，拆到下一帧
+      if (synth.speaking || synth.pending) { setTimeout(go, 80); } else { go(); }
     }
     function toggle() {
       if (!synth) return;
       if (state === 'playing') { synth.pause(); state = 'paused'; resetButtons(); mark(curBtn, '继续'); }
       else if (state === 'paused') { synth.resume(); state = 'playing'; resetButtons(); mark(curBtn, '暂停'); }
+      else if (lastText) { speak(lastText, lastBtn); return; }
       else { toast('请先点击任意朗读按钮'); return; }
       syncBar();
     }
