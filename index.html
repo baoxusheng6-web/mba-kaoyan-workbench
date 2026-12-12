@@ -236,6 +236,16 @@
   .player-bar button:hover { background: rgba(255,255,255,.24); }
   .player-bar .pl-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; flex: none; }
   .player-bar .pl-dot.on { background: #34d399; box-shadow: 0 0 8px #34d399; }
+  .player-bar #pl-rate { min-width: 46px; font-variant-numeric: tabular-nums; letter-spacing: .2px;
+    background: rgba(52,211,153,.18); border-color: rgba(52,211,153,.45); }
+  @media (max-width: 480px) {
+    .player-bar { right: 8px; bottom: 8px; gap: 6px; padding: 7px 10px; font-size: 12px;
+      max-width: calc(100vw - 16px); }
+    .player-bar #pl-status { white-space: nowrap; }
+    .player-bar button { padding: 5px 9px; font-size: 12px; }
+    .player-bar #pl-rate { min-width: 40px; }
+    .player-bar #pl-status { white-space: nowrap; }
+  }
   #word-popup { position: fixed; z-index: 100; display: none; width: 330px; max-width: calc(100vw - 24px);
     background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 14px 40px rgba(15,23,42,.2);
     padding: 14px 16px; font-size: 13px; color: #334155; }
@@ -638,6 +648,10 @@
     background: #f97316; border-radius: 50%; }
   .nv-hot.active { background: #ea580c !important; color: #fff !important; border-color: #ea580c !important; }
   .nv-hot.active::after { background: #fff; }
+  .nv-kq { border-color: #fca5a5 !important; color: #b91c1c !important; background: #fef2f2 !important; }
+  .nv-kq:hover { border-color: #ef4444 !important; color: #dc2626 !important; }
+  .nv-kq.active { background: #dc2626 !important; color: #fff !important; border-color: #dc2626 !important;
+    box-shadow: 0 4px 12px rgba(220,38,38,.28) !important; }
   .gzw-lead { font-size: 13.5px; color: #475569; line-height: 1.85; margin: 8px 0 14px; }
   .gzw-lead b { color: #ea580c; }
   .wlj-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
@@ -690,6 +704,96 @@
 @keyframes ldspin{to{transform:rotate(360deg)}}
 .ld-retry{margin-top:16px;padding:9px 20px;border:0;border-radius:9px;background:#4f46e5;color:#fff;
   font-size:13px;font-weight:600;cursor:pointer}
+
+/* ===== 考前必看页面 ===== */
+/* ===== 考前必看（准考证 / 注意事项 / 必带清单） ===== */
+.kq-wrap { max-width: 880px; margin: 0 auto; padding: 4px 0 40px; overflow-x: hidden; }
+.kq-hero { background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #4f46e5 100%); color: #fff;
+  border-radius: 16px; padding: 20px 20px 18px; box-shadow: 0 12px 32px rgba(30,41,59,.22); }
+.kq-hero h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; letter-spacing: .3px; }
+.kq-hero .kq-sub { font-size: 12.5px; opacity: .82; line-height: 1.7; }
+.kq-cd { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 4px; flex-wrap: wrap; }
+.kq-cd b { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.kq-cd span { font-size: 13px; opacity: .85; }
+.kq-cd .kq-cd-tip { margin-left: auto; font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+.kq-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.kq-slot { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 11px; padding: 10px 12px; }
+.kq-slot h4 { margin: 0 0 3px; font-size: 12px; font-weight: 700; opacity: .9; letter-spacing: .3px; }
+.kq-slot p { margin: 0; font-size: 13.5px; font-weight: 700; }
+.kq-slot small { display: block; margin-top: 3px; font-size: 11px; opacity: .78; font-weight: 400; }
+.kq-tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 7px; overflow-x: auto; padding: 12px 2px 10px;
+  background: linear-gradient(#f8fafc 72%, rgba(248,250,252,0)); -webkit-overflow-scrolling: touch; }
+.kq-tabs::-webkit-scrollbar { display: none; }
+.kq-tabs button { flex: none; border: 1px solid #dbe3ef; background: #fff; color: #334155; border-radius: 999px;
+  padding: 6px 13px; font-size: 12.5px; cursor: pointer; font-weight: 600; }
+.kq-tabs button:hover { border-color: #a5b4fc; color: #4338ca; }
+.kq-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 14px; padding: 16px 17px; margin-bottom: 12px;
+  scroll-margin-top: 58px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+.kq-card > h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+.kq-card > h3 .kq-n { flex: none; width: 21px; height: 21px; border-radius: 6px; background: #4f46e5; color: #fff;
+  font-size: 11.5px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.kq-card > h3.kq-red .kq-n { background: #dc2626; }
+.kq-card > h3.kq-grn .kq-n { background: #059669; }
+.kq-lead { margin: 0 0 12px; font-size: 12.5px; color: #64748b; line-height: 1.75; }
+.kq-steps { margin: 0; padding: 0; list-style: none; counter-reset: kq; }
+.kq-steps > li { position: relative; padding: 0 0 12px 26px; font-size: 13px; line-height: 1.8; color: #334155; }
+.kq-steps > li:before { counter-increment: kq; content: counter(kq); position: absolute; left: 0; top: 3px;
+  width: 18px; height: 18px; border-radius: 50%; background: #eef2ff; color: #4338ca; font-size: 10.5px;
+  font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.kq-steps > li:last-child { padding-bottom: 0; }
+.kq-steps b { color: #1e293b; }
+.kq-kv { display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 12.5px; line-height: 1.7; }
+.kq-kv dt { color: #64748b; }
+.kq-kv dd { margin: 0; color: #1e293b; }
+.kq-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.kq-tbl th, .kq-tbl td { word-break: break-word; overflow-wrap: break-word; }
+.kq-tbl th { text-align: left; font-size: 11.5px; color: #64748b; font-weight: 600; padding: 0 8px 6px 0; white-space: nowrap; }
+.kq-tbl td { padding: 7px 8px 7px 0; border-top: 1px solid #eef2f7; color: #334155; vertical-align: top; line-height: 1.65; }
+.kq-tbl td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: #1e293b; font-weight: 600; }
+.kq-list { margin: 0; padding: 0; list-style: none; }
+.kq-list li { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px dashed #e8eef6; font-size: 12.8px; line-height: 1.65; color: #334155; }
+.kq-list li:first-child { border-top: 0; padding-top: 0; }
+.kq-list .kq-ico { flex: none; width: 16px; height: 16px; border-radius: 5px; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 10.5px; font-weight: 700; color: #fff; margin-top: 2px; }
+.kq-ok .kq-ico { background: #059669; }
+.kq-no .kq-ico { background: #dc2626; }
+.kq-warn .kq-ico { background: #d97706; }
+.kq-list small { display: block; color: #64748b; font-size: 11.5px; margin-top: 1px; }
+.kq-chk { margin: 0; padding: 0; list-style: none; }
+.kq-chk li { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; border-top: 1px dashed #e8eef6; font-size: 12.8px; color: #334155; line-height: 1.6; }
+.kq-chk li:first-child { border-top: 0; }
+.kq-chk input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: #4f46e5; flex: none; cursor: pointer; }
+.kq-chk li.done > span { color: #94a3b8; text-decoration: line-through; }
+.kq-chk small { display: block; color: #64748b; font-size: 11.5px; margin-top: 2px; line-height: 1.55; }
+.kq-chk li.done small { color: #cbd5e1; text-decoration: none; }
+.kq-chk label > span { min-width: 0; }
+.kq-chk label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; width: 100%; }
+.kq-bar { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
+.kq-bar .kq-track { flex: 1; height: 7px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+.kq-bar .kq-fill { height: 100%; width: 0; background: linear-gradient(90deg,#6366f1,#22c55e); border-radius: 999px; transition: width .25s; }
+.kq-bar b { font-size: 12px; color: #4338ca; font-variant-numeric: tabular-nums; }
+.kq-tag { display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 5px; background: #eef2ff;
+  color: #4338ca; font-weight: 700; margin-left: 6px; vertical-align: 1px; }
+.kq-tag.hot { background: #fee2e2; color: #b91c1c; }
+.kq-note { margin: 12px 0 0; padding: 9px 12px; border-radius: 9px; background: #f8fafc; border-left: 3px solid #94a3b8;
+  font-size: 12px; color: #475569; line-height: 1.75; }
+.kq-note.red { background: #fef2f2; border-left-color: #dc2626; color: #7f1d1d; }
+.kq-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.kq-links a { font-size: 12.5px; text-decoration: none; color: #4338ca; border: 1px solid #c7d2fe; background: #eef2ff;
+  border-radius: 8px; padding: 7px 12px; font-weight: 600; }
+.kq-links a:hover { background: #e0e7ff; }
+.kq-foot { margin-top: 14px; font-size: 11.5px; color: #94a3b8; line-height: 1.8; text-align: center; }
+@media (max-width: 480px) {
+  .kq-hero { padding: 16px 15px 14px; border-radius: 13px; }
+  .kq-hero h2 { font-size: 17px; }
+  .kq-cd b { font-size: 28px; }
+  .kq-slots { gap: 7px; }
+  .kq-slot { padding: 9px 10px; }
+  .kq-card { padding: 14px 13px; border-radius: 12px; }
+  .kq-kv { grid-template-columns: 74px 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1066,6 +1170,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
 <div class="player-bar" id="player-bar">
   <span class="pl-dot" id="pl-dot"></span>
   <span id="pl-status">未朗读</span>
+  <button type="button" id="pl-rate" title="朗读语速（点击切换）">0.9×</button>
   <button type="button" id="pl-toggle">朗读</button>
   <button type="button" id="pl-stop">停止</button>
 </div>
@@ -1643,148 +1748,310 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       var st = document.getElementById('pl-status');
       if (dot) dot.classList.toggle('on', state !== 'idle');
       if (tog) tog.textContent = state === 'playing' ? '暂停' : state === 'paused' ? '继续' : '朗读';
-      if (st) st.textContent = state === 'playing' ? '朗读中' : state === 'paused' ? '已暂停' : '未朗读';
+      if (st) {
+        var narrow = (window.innerWidth || 999) < 480;
+        if (state === 'playing') {
+          st.textContent = seq.length > 1
+            ? (narrow ? (Math.min(seqIdx + 1, seq.length) + '/' + seq.length)
+                      : ('朗读中 ' + Math.min(seqIdx + 1, seq.length) + '/' + seq.length))
+            : (narrow ? '朗读' : '朗读中');
+        } else { st.textContent = state === 'paused' ? '已暂停' : (narrow ? '待读' : '未朗读'); }
+      }
     }
-    /* ===== v19: 在线语音通道 =====
-       夸克等部分浏览器没有暴露 speechSynthesis，改用在线 TTS + <audio> 播放。
-       接口：百度翻译朗读（返回 mp3）。必须去掉 Referer，否则会被服务端拦成空响应。 */
-    var audioEl = null, segs = [], segIdx = 0, segFail = 0, onlineOn = false, onlineTold = false;
+    /* ===== v20: 逐句朗读 + 句间停顿 + 语速档位 =====
+       1) 句末切分，每句单独发声，句间留白 0.42s、段间留白 0.9s，听感接近有声书；
+       2) 语速三档 0.75 / 0.90 / 1.10：Web Speech 用 rate，在线通道用 playbackRate；
+          百度接口的 spd 只有「1-3 正常 / 4-5 快」两档，英文无法再慢，故靠播放速率降速。 */
+    var RATES = [0.75, 0.9, 1.1];
+    var RATE_TXT = ['慢速', '标准', '快速'];
+    var rateIdx = 1;
+    try {
+      var _ri = parseInt(localStorage.getItem('gz_rate_idx'), 10);
+      if (_ri >= 0 && _ri < RATES.length) rateIdx = _ri;
+    } catch (e) {}
+    var PAD_SENT = 420, PAD_PARA = 900;
+
+    var seq = [], seqIdx = 0, segFail = 0, onlineOn = false, onlineTold = false;
+    var audioBuf = {}, gapTimer = null, gapNext = -1;
+    var spGen = 0, spTimer = null, spGapIdx = -1;
 
     function canWebSpeech() { return !!(synth && window.SpeechSynthesisUtterance); }
+    function rateNow() { return RATES[rateIdx]; }
+    function rateLabel() { return RATES[rateIdx].toFixed(2).replace(/0$/, '') + '×'; }
 
-    // 按句末标点聚合成 120–380 字符的段，避免单次 URL 过长
-    function splitSegs(text) {
-      var s = String(text || '').replace(/\s+/g, ' ').trim();
-      var out = [], buf = '';
-      for (var i = 0; i < s.length; i++) {
-        var c = s.charAt(i);
-        buf += c;
-        var isEnd = (c === '.' || c === '!' || c === '?' || c === '。' || c === '！' || c === '？' || c === '；' || c === ';');
-        if ((isEnd && buf.length >= 120) || buf.length >= 380) { out.push(buf); buf = ''; }
+    /* 超长句在逗号处二次切分，避免一口气读不完 */
+    function cutLong(s, max, softMin) {
+      var out = [], buf = '', i, c, sp;
+      for (i = 0; i < s.length; i++) {
+        c = s.charAt(i); buf += c;
+        if (/[，,、：:]/.test(c) && buf.length >= softMin) { out.push(buf.trim()); buf = ''; continue; }
+        if (buf.length >= max) {
+          /* 英文不能从单词中间切断：回退到最近的空格 */
+          sp = buf.lastIndexOf(' ');
+          if (sp >= 20) { out.push(buf.slice(0, sp).trim()); buf = buf.slice(sp + 1); }
+          else { out.push(buf.trim()); buf = ''; }
+        }
       }
-      if (buf) out.push(buf);
-      return out.length ? out : [s];
+      if (buf.trim()) out.push(buf.trim());
+      return out;
     }
 
-    function onlineStop() {
-      onlineOn = false;
-      segs = []; segIdx = 0; segFail = 0;
-      if (audioEl) {
-        try { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); } catch (e) {}
+    /* 分句：句末标点切分；空行视为段落边界（停顿更长） */
+    var ABBR = /(?:^|\s)(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|etc|No)\.$/i;
+    function splitSentences(text) {
+      var raw = String(text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
+      var paras = raw.split(/\n+/), out = [], pi, si, c, buf, sent, fine, end;
+      for (pi = 0; pi < paras.length; pi++) {
+        var p = paras[pi].trim();
+        if (!p) continue;
+        buf = ''; sent = [];
+        for (si = 0; si < p.length; si++) {
+          c = p.charAt(si); buf += c; end = false;
+          if (/[。！？；…]/.test(c)) end = true;
+          else if (/[.!?;]/.test(c) && (si === p.length - 1 || /[\s"'”’)]/.test(p.charAt(si + 1)))) {
+            if (c !== '.' || !ABBR.test(buf)) end = true;
+          }
+          if (end) { if (buf.trim()) sent.push(buf.trim()); buf = ''; }
+        }
+        if (buf.trim()) sent.push(buf.trim());
+        fine = [];
+        for (si = 0; si < sent.length; si++) {
+          /* 整句优先完整朗读；只有超长句（中文 90 字 / 英文 240 字符）才在逗号处再切 */
+          var _zh = /[\u3400-\u9fff]/.test(sent[si]);
+          fine = fine.concat(cutLong(sent[si], _zh ? 90 : 240, _zh ? 40 : 110));
+        }
+        for (si = 0; si < fine.length; si++) out.push({ t: fine[si], para: (si === fine.length - 1) });
       }
+      if (!out.length && raw) out.push({ t: raw, para: true });
+      return out;
     }
 
+    /* ---------- 在线通道（无 Web Speech 的浏览器，如夸克） ---------- */
+    function segUrl(s) {
+      var zh = isCJK(s);
+      return 'https://fanyi.baidu.com/gettts?lan=' + (zh ? 'zh' : 'en') + '&spd=' + (zh ? 2 : 3) +
+             '&source=web&text=' + encodeURIComponent(s);
+    }
+    function ensureAudio(i) {
+      if (i < 0 || i >= seq.length) return null;
+      if (!audioBuf[i]) {
+        var a = new Audio();
+        a.preload = 'auto';
+        try { a.referrerPolicy = 'no-referrer'; } catch (e) {}
+        try { a.setAttribute('referrerpolicy', 'no-referrer'); } catch (e) {}
+        try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+        a.src = segUrl(seq[i].t);
+        audioBuf[i] = a;
+      }
+      return audioBuf[i];
+    }
+    function prefetchSeg(i) {
+      var a = ensureAudio(i);
+      if (a) { try { a.load(); } catch (e) {} }
+    }
+    function onlineClear() {
+      if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
+      gapNext = -1;
+      for (var k in audioBuf) {
+        if (audioBuf.hasOwnProperty(k)) { try { audioBuf[k].pause(); } catch (e) {} }
+      }
+      audioBuf = {};
+    }
     function onlineFail() {
       onlineOn = false; state = 'idle'; curText = ''; curBtn = null;
-      resetButtons(); syncBar();
+      onlineClear(); resetButtons(); syncBar();
       toast('在线语音加载失败：请检查网络，或换用 Chrome / Safari 打开');
     }
-
-    function playSeg() {
+    function onlineDone() {
+      onlineOn = false; state = 'idle'; curText = ''; curBtn = null;
+      onlineClear(); resetButtons(); syncBar();
+    }
+    function autoBlocked() {
       if (!onlineOn) return;
-      if (segIdx >= segs.length) {
-        onlineOn = false; state = 'idle'; curText = ''; curBtn = null;
-        resetButtons(); syncBar(); return;
-      }
-      if (!audioEl) {
-        audioEl = new Audio();
-        audioEl.preload = 'auto';
-        try { audioEl.referrerPolicy = 'no-referrer'; } catch (e) {}
-        try { audioEl.setAttribute('referrerpolicy', 'no-referrer'); } catch (e) {}
-      }
-      var seg = segs[segIdx];
-      var lan = isCJK(seg) ? 'zh' : 'en';
-      audioEl.onended = function () { if (!onlineOn) return; segIdx++; segFail = 0; playSeg(); };
-      audioEl.onerror = function () {
+      state = 'paused'; gapNext = seqIdx;
+      resetButtons(); mark(curBtn, '继续'); syncBar();
+      toast('浏览器拦下了自动播放，点「继续」接着读');
+    }
+    function pauseOnline() {
+      if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
+      var a = audioBuf[seqIdx];
+      if (a) { try { a.pause(); } catch (e) {} }
+    }
+    function resumeOnline() {
+      var n = gapNext;
+      if (n >= 0) { gapNext = -1; playSegAt(n); return; }
+      var a = audioBuf[seqIdx];
+      if (a) { var p = a.play(); if (p && p.catch) p.catch(autoBlocked); }
+      else playSegAt(seqIdx);
+    }
+    function playSegAt(i) {
+      if (!onlineOn || state !== 'playing') return;
+      if (i >= seq.length) { onlineDone(); return; }
+      seqIdx = i;
+      var a = ensureAudio(i);
+      a.onplaying = function () { segFail = 0; };
+      a.onended = function () {
+        if (!onlineOn) return;
+        segFail = 0;
+        gapNext = i + 1;
+        gapTimer = setTimeout(function () {
+          gapTimer = null; gapNext = -1;
+          playSegAt(i + 1);
+        }, seq[i].para ? PAD_PARA : PAD_SENT);
+        syncBar();
+      };
+      a.onerror = function () {
         if (!onlineOn) return;
         segFail++;
         if (segFail >= 2) { onlineFail(); return; }
-        segIdx++; playSeg();
+        playSegAt(i + 1);
       };
-      audioEl.src = 'https://fanyi.baidu.com/gettts?lan=' + lan + '&spd=3&source=web&text=' + encodeURIComponent(seg);
-      var p = audioEl.play();
-      if (p && p.catch) {
-        p.catch(function () {
-          // 段与段之间不属于用户手势，个别浏览器会拦；给一次可操作提示
-          if (onlineOn) toast('点右下角「继续」接着朗读');
-        });
+      try { a.playbackRate = rateNow(); } catch (e) {}
+      try { a.currentTime = 0; } catch (e) {}
+      var p = a.play();
+      if (p && p.catch) p.catch(autoBlocked);
+      prefetchSeg(i + 1);   /* 当前句一开播就预取下一句（首包实测约 0.55s） */
+      syncBar();
+    }
+
+    /* ---------- 系统通道（Web Speech）：同样逐句，句间留白 ---------- */
+    function speakSeqAt(gen, i) {
+      spTimer = null;
+      if (gen !== spGen || state !== 'playing') return;
+      if (i >= seq.length) {
+        state = 'idle'; curText = ''; curBtn = null;
+        resetButtons(); syncBar(); return;
       }
+      seqIdx = i;
+      var item = seq[i], u;
+      try { u = new SpeechSynthesisUtterance(item.t); } catch (e) {
+        state = 'idle'; resetButtons(); syncBar();
+        toast('系统语音引擎不可用，请换用 Chrome / Safari');
+        return;
+      }
+      var v = pickVoice(item.t);
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = isCJK(item.t) ? 'zh-CN' : 'en-US'; }
+      u.rate = Math.min(2, (isCJK(item.t) ? 1.0 : 0.95) * rateNow());
+      started = false;
+      var advanced = false;
+      u.onstart = function () { started = true; };
+      u.onend = function () {
+        if (gen !== spGen || advanced) return;
+        advanced = true;
+        if (state !== 'playing') return;
+        spGapIdx = i + 1;
+        spTimer = setTimeout(function () {
+          spGapIdx = -1;
+          speakSeqAt(gen, i + 1);
+        }, item.para ? PAD_PARA : PAD_SENT);
+        syncBar();
+      };
+      u.onerror = function (e) {
+        if (gen !== spGen || advanced) return;
+        advanced = true;
+        var code = (e && e.error) || '';
+        if (code === 'interrupted' || code === 'canceled') return;
+        if (i === 0) { state = 'idle'; resetButtons(); syncBar(); toast(errMsg(code)); return; }
+        spGapIdx = i + 1;
+        spTimer = setTimeout(function () { spGapIdx = -1; speakSeqAt(gen, i + 1); }, PAD_SENT);
+      };
+      try { synth.speak(u); } catch (err) {
+        state = 'idle'; resetButtons(); syncBar();
+        toast('朗读调用失败：' + ((err && err.message) || '未知错误'));
+        return;
+      }
+      if (i === 0) {
+        setTimeout(function () {
+          if (!started && state === 'playing' && gen === spGen) {
+            toast(envHint() || '系统没有发出声音：请检查是否静音、是否装有语音包，或换用 Chrome / Safari');
+          }
+        }, 900);
+      }
+      syncBar();
     }
 
-    function speakOnline(text, btn) {
-      onlineStop();
-      try { if (synth && synth.cancel) synth.cancel(); } catch (e) {}
-      curText = text; curBtn = btn || null; lastText = text; lastBtn = btn || null;
-      state = 'playing'; onlineOn = true;
-      segs = splitSegs(text); segIdx = 0; segFail = 0;
-      resetButtons(); mark(btn, '暂停'); syncBar();
-      if (!onlineTold) { onlineTold = true; toast('当前浏览器不支持系统朗读，已改用在线语音（需联网）'); }
-      playSeg();
-    }
-
+    /* ---------- 公共入口 ---------- */
     function speak(text, btn) {
       if (!text) return;
-      if (!canWebSpeech()) { speakOnline(text, btn); return; }
-      var hint = envHint();
-      // iOS：必须在用户手势内恢复音频上下文，否则 speak 静默失败
-      try { if (synth.paused) synth.resume(); } catch (e) {}
-      if (state === 'paused' && curText === text) {
-        synth.resume(); state = 'playing'; resetButtons(); mark(btn, '暂停'); syncBar(); return;
-      }
+      if (state === 'paused' && curText === text) { toggle(); return; }
+      stop();
       curText = text; curBtn = btn || null; lastText = text; lastBtn = btn || null;
-      state = 'playing'; started = false;
-      resetButtons(); mark(btn, '暂停'); syncBar();
-      if (hint) toast(hint);
-      if (synth.speaking || synth.pending) { synth.cancel(); }
-
-      var go = function () {
-        utt = new SpeechSynthesisUtterance(text);
-        var v = pickVoice(text);
-        if (v) { utt.voice = v; utt.lang = v.lang; } else { utt.lang = isCJK(text) ? 'zh-CN' : 'en-US'; }
-        utt.rate = isCJK(text) ? 1.0 : 0.9;
-        utt.onstart = function () { started = true; };
-        utt.onend = function () { state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar(); };
-        utt.onerror = function (e) {
-          state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar();
-          var code = (e && e.error) || '';
-          if (code === 'interrupted' || code === 'canceled') return;
-          toast(errMsg(code));
-        };
-        try { synth.speak(utt); } catch (err) {
-          state = 'idle'; resetButtons(); syncBar();
-          toast('朗读调用失败：' + ((err && err.message) || '未知错误'));
-          return;
+      seq = splitSentences(text); seqIdx = 0;
+      resetButtons(); mark(btn, '暂停');
+      if (!canWebSpeech()) {
+        state = 'playing'; onlineOn = true; segFail = 0;
+        syncBar();
+        if (!onlineTold) {
+          onlineTold = true;
+          toast('已启用在线语音（需联网）· 当前' + RATE_TXT[rateIdx] + '语速，点右下角「' + rateLabel() + '」可调');
         }
-        // 看门狗：800ms 内引擎没有真正开始发声，说明被系统或浏览器拦下
-        setTimeout(function () {
-          if (!started && state === 'playing') {
-            toast(hint || '系统没有发出声音：请确认手机未处于静音模式，并检查是否装有语音包；也可换用 Chrome / Safari');
-          }
-        }, 800);
-      };
-
-      // iOS 已知缺陷：cancel 与 speak 同步连续调用会丢弃第一句，拆到下一帧
-      if (synth.speaking || synth.pending) { setTimeout(go, 80); } else { go(); }
+        playSegAt(0);
+        return;
+      }
+      try { if (synth.paused) synth.resume(); } catch (e) {}
+      var hint = envHint();
+      if (hint) toast(hint);
+      state = 'playing';
+      spGen++;
+      speakSeqAt(spGen, 0);
     }
     function toggle() {
       if (state === 'playing') {
-        if (onlineOn) { if (audioEl) { try { audioEl.pause(); } catch (e) {} } }
-        else if (synth) synth.pause();
-        state = 'paused'; resetButtons(); mark(curBtn, '继续');
-      } else if (state === 'paused') {
-        if (onlineOn) {
-          if (audioEl) { var p = audioEl.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (synth) synth.resume();
-        state = 'playing'; resetButtons(); mark(curBtn, '暂停');
-      } else if (lastText) { speak(lastText, lastBtn); return; }
-      else { toast('请先点击任意朗读按钮'); return; }
-      syncBar();
+        if (onlineOn) pauseOnline();
+        else {
+          if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+          try { if (synth) synth.pause(); } catch (e) {}
+        }
+        state = 'paused'; resetButtons(); mark(curBtn, '继续'); syncBar(); return;
+      }
+      if (state === 'paused') {
+        state = 'playing'; resetButtons(); mark(curBtn, '暂停'); syncBar();
+        if (onlineOn) { resumeOnline(); return; }
+        if (spGapIdx >= 0) { var n = spGapIdx; spGapIdx = -1; speakSeqAt(spGen, n); return; }
+        try { if (synth) synth.resume(); } catch (e) {}
+        return;
+      }
+      if (lastText) { speak(lastText, lastBtn); return; }
+      toast('请先点击任意朗读按钮');
     }
     function stop() {
-      onlineStop();
-      if (synth) synth.cancel();
-      state = 'idle'; curText = ''; curBtn = null; resetButtons(); syncBar();
+      spGen++;
+      if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+      spGapIdx = -1;
+      onlineOn = false;
+      onlineClear();
+      if (synth) { try { synth.cancel(); } catch (e) {} }
+      state = 'idle'; curText = ''; curBtn = null; seq = []; seqIdx = 0;
+      resetButtons(); syncBar();
     }
+    function renderRate() {
+      var b = document.getElementById('pl-rate');
+      if (!b) return;
+      b.textContent = rateLabel();
+      b.title = '朗读语速：' + RATE_TXT[rateIdx] + '（点击切换）';
+    }
+    function cycleRate() {
+      rateIdx = (rateIdx + 1) % RATES.length;
+      try { localStorage.setItem('gz_rate_idx', String(rateIdx)); } catch (e) {}
+      renderRate();
+      toast('朗读语速：' + RATE_TXT[rateIdx] + ' ' + RATES[rateIdx].toFixed(2) + '×');
+      if (state !== 'playing' && state !== 'paused') return;
+      if (onlineOn) {
+        for (var k in audioBuf) {
+          if (audioBuf.hasOwnProperty(k)) { try { audioBuf[k].playbackRate = rateNow(); } catch (e) {} }
+        }
+        return;
+      }
+      if (state !== 'playing') return;   /* 暂停中只记档位，恢复时生效 */
+      /* Web Speech 的 rate 只能在发起时设定：改档后从当前句重读 */
+      spGen++;
+      if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+      spGapIdx = -1;
+      try { if (synth) synth.cancel(); } catch (e) {}
+      var g = spGen, at = seqIdx;
+      setTimeout(function () { speakSeqAt(g, at); }, 90);
+    }
+
     function bind() {
       var bs = document.querySelectorAll(selectors);
       for (var i = 0; i < bs.length; i++) {
@@ -1814,9 +2081,13 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
       var st = document.getElementById('pl-stop');
       if (tog && tog.dataset.bound !== '1') { tog.dataset.bound = '1'; tog.addEventListener('click', toggle); }
       if (st && st.dataset.bound !== '1') { st.dataset.bound = '1'; st.addEventListener('click', stop); }
+      var rt = document.getElementById('pl-rate');
+      if (rt && rt.dataset.bound !== '1') { rt.dataset.bound = '1'; rt.addEventListener('click', cycleRate); }
+      renderRate();
     }
     bind(); syncBar();
-    return { bind: bind, stop: stop, toggle: toggle, speak: speak, getState: function () { return state; } };
+    return { bind: bind, stop: stop, toggle: toggle, speak: speak, setRate: cycleRate,
+             getRate: function () { return rateNow(); }, getState: function () { return state; } };
   })();
   window.Player = Player;   /* v19：全局暴露，各视图朗读按钮统一走同一套通道 */
 
@@ -2006,23 +2277,29 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '19';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '20';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
-  var EXTRA = [['zhenti', '历年真题'], ['gzwrite', '管综写作'], ['points', '知识点']];
+  var EXTRA = [['zhenti', '历年真题'], ['gzwrite', '管综写作'], ['points', '知识点'], ['kaoqian', '考前必看']];
   for (i = 0; i < EXTRA.length; i++) {
     if (nav.querySelector('[data-view="' + EXTRA[i][0] + '"]')) continue;
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'nv' + (EXTRA[i][0] === 'gzwrite' ? ' nv-hot' : '');
+    b.className = 'nv' + (EXTRA[i][0] === 'gzwrite' ? ' nv-hot' : '') + (EXTRA[i][0] === 'kaoqian' ? ' nv-kq' : '');
     b.setAttribute('data-view', EXTRA[i][0]);
     b.textContent = EXTRA[i][1];
     nav.appendChild(b);
   }
+  /* 考前必看时间紧迫，提到「工作台」之后，避免埋在横向滚动最右侧 */
+  (function () {
+    var kq = nav.querySelector('[data-view="kaoqian"]');
+    var first = nav.querySelector('.nv');
+    if (kq && first && first.nextSibling) nav.insertBefore(kq, first.nextSibling);
+  })();
 
   /* 视图容器：必须在懒加载脚本执行前就存在 */
-  var VIEWS = ['view-zhenti', 'view-gzwrite', 'view-points'];
+  var VIEWS = ['view-zhenti', 'view-gzwrite', 'view-points', 'view-kaoqian'];
   for (i = 0; i < VIEWS.length; i++) {
     if (document.getElementById(VIEWS[i])) continue;
     var d = document.createElement('div');
@@ -2041,7 +2318,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
     var t = ev.target;
     if (!t || t.getAttribute('data-view') === null) return;
     var key = t.getAttribute('data-view');
-    if (key !== 'zhenti' && key !== 'points' && key !== 'gzwrite') return;
+    if (key !== 'zhenti' && key !== 'points' && key !== 'gzwrite' && key !== 'kaoqian') return;
     var all = nav.querySelectorAll('.nv');
     for (var j = 0; j < all.length; j++) all[j].classList.remove('active');
     t.classList.add('active');
@@ -2088,6 +2365,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var FAIL = '数据没加载出来，可能是网络不稳。点下面按钮重试，已下载的部分不用重来。';
 
   function ensure(key) {
+    if (key === 'kaoqian') { if (window.__bootKaoqian) window.__bootKaoqian(); return; }
     if (key === 'gzwrite') { ensureGz('view-gzwrite'); return; }
     if (key === 'points') { ensureZt('view-points', false); return; }
     ensureZt('view-zhenti', true);
@@ -2357,7 +2635,7 @@ function moduleStrategyHTML(key) {
     var txt = btn.getAttribute('data-en') || '';
     if (!txt) return;
     if (window.Player && window.Player.speak) { window.Player.speak(txt, btn); return; }
-    if (!window.speechSynthesis) { alert('当前浏览器不支持朗读'); return; }
+    if (!window.speechSynthesis) { toast('当前浏览器不支持系统朗读，请换用 Chrome / Safari 打开'); return; }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(txt);
     u.lang = 'en-US'; u.rate = 0.9;
@@ -3239,5 +3517,256 @@ window.__bootGz = function () {
 </script>
 <button type="button" id="backTop" title="回到顶部">↑</button>
 <div id="build-tag" style="text-align:center;font-size:12px;color:#94a3b8;padding:16px 0 26px;letter-spacing:.3px"></div>
+<script>
+/* ===== 考前必看：准考证 / 必带清单 / 时间轴 / 考场红线 / 答题卡 / 突发情况 ===== */
+(function () {
+  if (window.__bootKaoqian) return;
+  var KEY = 'kq_chk_v1';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function up(el, tag) {
+    while (el && el.nodeType === 1) { if (el.tagName === tag) return el; el = el.parentNode; }
+    return null;
+  }
+
+  var CARDS = [
+    /* ---------- 1. 准考证 ---------- */
+    '<section class="kq-card" id="kq-zkz">',
+    '<h3 class="kq-red"><span class="kq-n">1</span>先拿准考证<span class="kq-tag hot">12/9 已开放</span></h3>',
+    '<p class="kq-lead">下载窗口是 <b>2026 年 12 月 9 日至 12 月 20 日</b>，期间可反复下载。建议今天就把纸质版打印出来，不要留到 18 号晚上——打印机、网络、密码任何一环出问题都会很被动。</p>',
+    '<ol class="kq-steps">',
+    '<li><b>登录研招网</b> yz.chsi.com.cn，用<b>网报时的用户名和密码</b>登录。忘记就点登录页的“找回用户名 / 找回密码”，按提示填姓名与证件号。</li>',
+    '<li>进入报名系统下载《准考证》PDF。务必选<b>“另存为”</b>保存到本地再打开，不要用第三方下载工具，否则容易出现空白页。</li>',
+    '<li><b>A4 白纸单面打印</b>，黑白、彩色均可。正反两面在使用期间<b>不得涂改、书写、做任何标记</b>。</li>',
+    '<li>打 <b>3 份</b>：随身 1 份、书包 1 份、家里留 1 份；手机里再存一份 PDF 和一张照片，万一纸质丢了可随时补打。</li>',
+    '</ol>',
+    '<p class="kq-lead" style="margin:14px 0 8px;color:#1e293b;font-weight:700">打印后 60 秒核对（错一项就可能进不了考场）</p>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>身份信息</td><td>姓名、证件号、照片与身份证完全一致</td></tr>',
+    '<tr><td>报考信息</td><td>报考单位、专业就是你报的 MBA / 管理类联考</td></tr>',
+    '<tr><td>考试地点</td><td>考点名称 + <b>楼栋 + 考场号</b>，按这个提前查路线、算通勤时间</td></tr>',
+    '<tr><td>考试时间</td><td>12 月 19 日上午、下午两场，场次与科目对得上</td></tr>',
+    '<tr><td>招生单位说明</td><td>有无特殊用具要求（管综与英语二均<b>不允许</b>用计算器）</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note red"><b>电子版不能替代纸质版。</b>截图、PDF、复印件一律不作为入场凭证。身份证过期或丢失，立即到派出所办<b>临时身份证</b>，或开具<b>带本人照片并加盖公章</b>的身份证明——户口本、驾驶证、社保卡、电子身份证都不能用。</p>',
+    '</section>',
+
+    /* ---------- 2. 必带清单 ---------- */
+    '<section class="kq-card" id="kq-list">',
+    '<h3 class="kq-grn"><span class="kq-n">2</span>必带清单<span class="kq-tag">可勾选，自动保存</span></h3>',
+    '<p class="kq-lead">装一个<b>透明文具袋</b>，所有东西一次装齐，出门前照着念一遍。</p>',
+    '<div class="kq-bar"><div class="kq-track"><div class="kq-fill" id="kq-fill"></div></div><b id="kq-cnt">0/0</b></div>',
+    '<ul class="kq-chk" id="kq-chk">',
+    '<li><label><input type="checkbox" data-k="zkz"><span>纸质准考证 2–3 份<small>正反两面不得书写</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="sfz"><span>身份证原件<small>确认在有效期内，别用复印件</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="pen"><span>0.5mm 黑色签字笔 ×3<small>同一品牌同一颜色，先试写确认出水顺畅</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="p2b"><span>2B 铅笔 ×2<small>削好或自动 2B 笔芯，涂卡专用</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="xpc"><span>无封套橡皮 ×1<small>带封套的会被要求拆掉</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="zc"><span>直尺（无贴纸）<small>管综几何题用，透明为佳</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="bag"><span>透明文具袋<small>所有文具装在里面，过安检最快</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="zj"><span>纸巾（去掉外包装）</span></label></li>',
+    '<li><label><input type="checkbox" data-k="water"><span>透明水瓶（撕掉标签）<small>部分考点不让带进考场，按现场要求</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="mask"><span>口罩<small>冬春季呼吸道疾病高发，建议备 2 个</small></span></label></li>',
+    '<li><label><input type="checkbox" data-k="candy"><span>少量糖 / 巧克力<small>需经监考同意，管综 3 小时容易低血糖</small></span></label></li>',
+    '</ul>',
+    '<p class="kq-lead" style="margin:16px 0 6px;color:#b91c1c;font-weight:700">明确不要带（带了会被拦，带进考场算作弊）</p>',
+    '<ul class="kq-list">',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span>计算器<small>教育部规定所有科目一律不许用，管综也不例外</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span>手机、智能手表 / 手环 / 眼镜、蓝牙耳机<small>带进考场无论是否使用，均按作弊处理，全部科目成绩无效</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span>任何手表（电子或机械）<small>考场统一配挂钟，时间以考点信号为准</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span>涂改液、修正带、透明胶带<small>写错划一条线即可，不得使用涂改类物品</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span>书刊、草稿纸、背包、文具盒、眼镜盒</span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span>钥匙、磁卡、充电宝、金属饰品、金属扣衣物<small>会反复触发安检，河北是“2+1”三次安检，很耽误时间</small></span></li>',
+    '</ul>',
+    '</section>',
+
+    /* ---------- 3. 当天时间轴 ---------- */
+    '<section class="kq-card" id="kq-time">',
+    '<h3><span class="kq-n">3</span>12 月 19 日当天时间轴</h3>',
+    '<p class="kq-lead">河北考点要求<b>提前 1 小时</b>到，因为要过“2+1”安检（两次人工 + 一次智能安检门）。按下面这张表倒排，宁可在门口等，不要在路上的最后一分钟里跑。</p>',
+    '<table class="kq-tbl"><thead><tr><th>时间</th><th>做什么</th></tr></thead><tbody>',
+    '<tr><td>06:30</td><td>起床。出门前按清单把透明文具袋再对一遍，准考证身份证放最外层口袋</td></tr>',
+    '<tr><td>07:00</td><td>早饭七分饱，少喝水（管综 3 小时，中途出考场很麻烦）</td></tr>',
+    '<tr><td>07:20</td><td>出发。留出堵车、找楼、排队的时间</td></tr>',
+    '<tr><td>07:30</td><td>到考点：存包（手机必须存到指定区域）→ 人脸识别 → 智能安检门 → 考场门口人工安检</td></tr>',
+    '<tr><td>07:50</td><td>入座。第一科开考前 40 分钟开始入场，核对考场号、座位号，把准考证和身份证放桌面左上角</td></tr>',
+    '<tr><td>08:30–11:30</td><td><b>管理类综合能力（199）</b>：数学 75 + 逻辑 60 + 写作 65</td></tr>',
+    '<tr><td>11:30–13:30</td><td>午饭 + 闭眼休息。<b>不对答案、不刷题、不看群消息</b>——上午的任何讨论都只会影响下午</td></tr>',
+    '<tr><td>13:40</td><td>回到考场。下午开考前 30 分钟开始入场</td></tr>',
+    '<tr><td>14:00–17:00</td><td><b>英语二（204）</b>：完形、阅读、新题型、翻译、两篇作文</td></tr>',
+    '<tr><td>17:00</td><td>结束。当天返程，12 月 20 日的业务课与你无关</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note">管理类专硕（MBA / MPA / MEM / MPAcc 等）只考 199 与 204 两科，<b>12 月 19 日一天全部结束</b>，不用去 20 日的业务课。</p>',
+    '</section>',
+
+    /* ---------- 4. 考场红线 ---------- */
+    '<section class="kq-card" id="kq-rule">',
+    '<h3 class="kq-red"><span class="kq-n">4</span>考场红线（河北规定）</h3>',
+    '<ul class="kq-list">',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>开考 15 分钟后不得入场</b><small>迟到一分钟也算迟到，闹钟设两个</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>不能提前交卷</b><small>河北规定当次科目考试结束后才准交卷出场，中途未经允许不得离开考场</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>结束信号后继续写 = 违规</b><small>听到“停止答题”立刻停笔，多写一个字都可能被记录</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>只能用同一种笔</b><small>同一类型、同一颜色；中途换笔视为违规风险</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>答案写在规定区域外无效</b><small>草稿纸上的答案不计分，串区、超出边框也不计分</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>准考证上不能有任何笔迹</b><small>正反两面都算，草稿只能打在草稿纸上</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>全程视频监控 + 智能巡查</b><small>录像回放可作为违规认定依据，侥幸心理不要有</small></span></li>',
+    '</ul>',
+    '</section>',
+
+    /* ---------- 5. 答题卡 ---------- */
+    '<section class="kq-card" id="kq-sheet">',
+    '<h3><span class="kq-n">5</span>答题卡怎么填（管综 / 英语二）</h3>',
+    '<p class="kq-lead">开考第一件事不是答题，是<b>填姓名、考生编号，把“考生信息条形码”贴到每张答题卡的指定区域</b>。漏填漏贴影响评卷，责任自负。信息点用 2B 铅笔涂，其余部分用 0.5mm 黑色签字笔。</p>',
+    '<table class="kq-tbl"><thead><tr><th>科目</th><th>题号与时间建议</th></tr></thead><tbody>',
+    '<tr><td>管综数学</td><td>1–15 问题求解、16–25 条件充分性判断，共 75 分。建议 60–65 分钟，做完一块涂一块</td></tr>',
+    '<tr><td>条件判断</td><td>A＝(1) 充分 (2) 不充分；B＝(1) 不充分 (2) 充分；C＝单独都不充分但联合充分；D＝单独都充分；E＝联合也不充分。<b>不是单选，别按习惯蒙</b></td></tr>',
+    '<tr><td>逻辑</td><td>26–55，共 30 题 60 分。建议 50–55 分钟，每 10 题核对一次题号，防错位</td></tr>',
+    '<tr><td>写作</td><td>56 论证有效性分析（约 600 字，30 分）+ 57 论说文（约 700 字，35 分）。建议合计 55–60 分钟，<b>必须写在对应题号框内</b>，串区不得分</td></tr>',
+    '<tr><td>英语二</td><td>完形 15 分钟、阅读 70 分钟、新题型 15 分钟、翻译 20 分钟、小作文 20 分钟、大作文 30 分钟，留 10 分钟涂卡复查</td></tr>',
+    '<tr><td>涂卡节奏</td><td>管综题量大，建议每完成一科就涂一科；英语二做完阅读先涂阅读，不要全部留到最后 5 分钟</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>写作位置最容易出错：</b>56 题与 57 题是两块独立区域，动笔前先看清框上的题号。写错区域等于白写，考场一般不换卡。</p>',
+    '</section>',
+
+    /* ---------- 6. 突发情况 ---------- */
+    '<section class="kq-card" id="kq-risk">',
+    '<h3 class="kq-red"><span class="kq-n">6</span>突发情况怎么办</h3>',
+    '<ul class="kq-list">',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>身份证过期 / 丢失</b><small>立刻去派出所办临时身份证，或开具带照片并盖章的身份证明。这是唯一补救路径</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>准考证丢了</b><small>研招网重新下载，12 月 20 日前都能打印；考点附近找打印店也行</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>迟到 15 分钟内</b><small>还能入场。坐下先深呼吸三次，别急着翻卷子</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>走错楼或考场</b><small>找穿马甲的工作人员问，不要自己满校园跑</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>笔没水 / 橡皮掉了</b><small>举手向监考借，考场一般备有文具</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>身体不适</b><small>立刻举手报告，硬撑只会影响整场发挥</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>手机忘在口袋里</b><small>进场前主动交给监考并说明，千万别抱着“关机就没事”的想法</small></span></li>',
+    '</ul>',
+    '</section>',
+
+    /* ---------- 7. 官方入口 ---------- */
+    '<section class="kq-card" id="kq-off">',
+    '<h3><span class="kq-n">7</span>官方入口与最后提醒</h3>',
+    '<div class="kq-links">',
+    '<a href="https://yz.chsi.com.cn/" target="_blank" rel="noopener">研招网 · 下载准考证</a>',
+    '<a href="https://www.hebeea.edu.cn/" target="_blank" rel="noopener">河北省教育考试院</a>',
+    '</div>',
+    '<p class="kq-lead" style="margin-top:12px">研招网站内消息、河北省教育考试院公告（公众号 <b>hbsksy</b>）、报考点与河北科技大学发布的通知，是唯一权威来源。考场位置、入场时间、临时管制等细节，一律以<b>准考证上的“报考点说明”</b>和考点公告为准。</p>',
+    '<ul class="kq-list">',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>天气与路线</b><small>石家庄 12 月中旬清晨常在 0℃ 以下，路面可能结冰。提前踩点一次，把“从家到考场座位”的实际耗时算清楚</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>考前两晚的作息</b><small>不要熬夜补新内容。最后两天只做三件事：翻错题、背作文框架、把清单过一遍</small></span></li>',
+    '</ul>',
+    '<p class="kq-foot">内容依据教育部《2027 年全国硕士研究生招生工作管理规定》及河北省教育考试院 2027 年研考公告整理，核对日期 2026-12-12。<br>如与官方最新公告不一致，以官方为准。</p>',
+    '</section>'
+  ].join('');
+
+  function HERO() {
+    return [
+      '<div class="kq-hero">',
+      '<h2>考前必看 · 12 月 19 日一天考完</h2>',
+      '<div class="kq-sub">2027 年全国硕士研究生招生考试（初试）· 管理类综合能力（199）+ 英语二（204）</div>',
+      '<div class="kq-cd"><b id="kq-d">--</b><span>天</span><b id="kq-h">--</b><span>时</span><b id="kq-m">--</b><span>分</span>',
+      '<span class="kq-cd-tip" id="kq-tip">距管综开考</span></div>',
+      '<div class="kq-slots">',
+      '<div class="kq-slot"><h4>上午 08:30–11:30</h4><p>管理类综合能力 199</p><small>200 分 · 数学 75 + 逻辑 60 + 写作 65</small></div>',
+      '<div class="kq-slot"><h4>下午 14:00–17:00</h4><p>英语二 204</p><small>100 分 · 完形 / 阅读 / 新题型 / 翻译 / 两篇作文</small></div>',
+      '</div>',
+      '</div>'
+    ].join('');
+  }
+
+  var TABS = [
+    ['kq-zkz', '准考证'], ['kq-list', '必带清单'], ['kq-time', '当天时间轴'],
+    ['kq-rule', '考场红线'], ['kq-sheet', '答题卡'], ['kq-risk', '突发情况'], ['kq-off', '官方入口']
+  ];
+
+  function build() {
+    var t = ['<div class="kq-tabs">'];
+    for (var i = 0; i < TABS.length; i++) {
+      t.push('<button type="button" data-go="' + TABS[i][0] + '">' + TABS[i][1] + '</button>');
+    }
+    t.push('</div>');
+    return '<div class="kq-wrap">' + HERO() + t.join('') + CARDS + '</div>';
+  }
+
+  /* 倒计时：12/19 08:30 本地时间 */
+  function bindCd(host) {
+    var target = new Date(2026, 11, 19, 8, 30, 0).getTime();
+    var dEl = host.querySelector('#kq-d'), hEl = host.querySelector('#kq-h'),
+        mEl = host.querySelector('#kq-m'), tip = host.querySelector('#kq-tip');
+    function tick() {
+      var ms = target - Date.now();
+      if (ms <= 0) {
+        if (dEl) dEl.textContent = '0';
+        if (hEl) hEl.textContent = '0';
+        if (mEl) mEl.textContent = '0';
+        if (tip) tip.textContent = '已开考，稳住';
+        return;
+      }
+      var d = Math.floor(ms / 86400000);
+      var h = Math.floor(ms % 86400000 / 3600000);
+      var m = Math.floor(ms % 3600000 / 60000);
+      if (dEl) dEl.textContent = String(d);
+      if (hEl) hEl.textContent = pad(h);
+      if (mEl) mEl.textContent = pad(m);
+    }
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  /* 清单勾选：本地保存 */
+  function bindChk(host) {
+    var box = host.querySelector('#kq-chk');
+    if (!box) return;
+    var fill = host.querySelector('#kq-fill'), cnt = host.querySelector('#kq-cnt');
+    var items = box.querySelectorAll('input[data-k]');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+    function paint() {
+      var done = 0;
+      for (var i = 0; i < items.length; i++) {
+        var li = up(items[i], 'LI');
+        if (items[i].checked) { done++; if (li) li.classList.add('done'); }
+        else if (li) li.classList.remove('done');
+      }
+      if (fill) fill.style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
+      if (cnt) cnt.textContent = done + '/' + items.length;
+    }
+    for (var i = 0; i < items.length; i++) {
+      if (saved[items[i].getAttribute('data-k')]) items[i].checked = true;
+    }
+    paint();
+    box.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || t.type !== 'checkbox') return;
+      saved[t.getAttribute('data-k')] = t.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
+      paint();
+    });
+  }
+
+  /* 顶部 chip 跳转 */
+  function bindTabs(host) {
+    var tabs = host.querySelector('.kq-tabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (e) {
+      var b = up(e.target, 'BUTTON');
+      if (!b || !b.getAttribute('data-go')) return;
+      var el = host.querySelector('#' + b.getAttribute('data-go'));
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  window.__bootKaoqian = function () {
+    var host = document.getElementById('view-kaoqian');
+    if (!host || host.getAttribute('data-built') === '1') return;
+    host.setAttribute('data-built', '1');
+    host.innerHTML = build();
+    bindCd(host);
+    bindChk(host);
+    bindTabs(host);
+  };
+})();
+
+</script>
 </body>
 </html>
