@@ -2144,13 +2144,32 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   /* 已缓存过就直接渲染，省掉一次点击等待 */
   window.addEventListener('load', function () {
     if (location.hash === '#zhenti') ensure('zhenti');
+    var bt = document.getElementById('build-tag');
+    if (bt) {
+      bt.textContent = 'v' + VER + ' · 分片版 · ' +
+        (canSpeak() ? '系统朗读可用' : '在线语音模式');
+    }
   });
+
+  function canSpeak() {
+    return !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  }
 
   /* 离线缓存：第二次打开不再走网络 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    var hadCtrl = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    /* 新版 Service Worker 接管后自动刷新一次，避免「明明更新了却还是旧界面」 */
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadCtrl && !reloading) { reloading = true; location.reload(); }
+    });
     window.addEventListener('load', function () {
       setTimeout(function () {
-        try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (x) {}
+        try {
+          navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+            if (reg && reg.update) reg.update();
+          })['catch'](function () {});
+        } catch (x) {}
       }, 1200);
     });
   }
@@ -3219,5 +3238,6 @@ window.__bootGz = function () {
 };
 </script>
 <button type="button" id="backTop" title="回到顶部">↑</button>
+<div id="build-tag" style="text-align:center;font-size:12px;color:#94a3b8;padding:16px 0 26px;letter-spacing:.3px"></div>
 </body>
 </html>
