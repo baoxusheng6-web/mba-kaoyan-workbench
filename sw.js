@@ -34,34 +34,23 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
-    e.respondWith(new Promise(function (resolve) {
-      var settled = false;
-      var timer = setTimeout(function () {
-        if (settled) return;
-        caches.match('./index.html').then(function (m) {
-          if (m) { settled = true; resolve(m); }
-        });
-      }, 2500);
-
-      fetch(req).then(function (r) {
-        if (settled) return;
-        settled = true; clearTimeout(timer);
+    /* 严格网络优先：宁可等，也不要把旧版页面交给用户（旧版曾导致修了却看不到） */
+    e.respondWith(
+      fetch(req, { cache: 'reload' }).then(function (r) {
         if (r && r.status === 200) {
           var c = r.clone();
           caches.open(CACHE).then(function (x) { x.put(req, c); });
         }
-        resolve(r);
+        return r;
       }).catch(function () {
-        if (settled) return;
-        settled = true; clearTimeout(timer);
-        caches.match(req).then(function (m) { return m || caches.match('./index.html'); })
+        return caches.match(req).then(function (m) { return m || caches.match('./index.html'); })
           .then(function (m) {
-            resolve(m || new Response('<h3>离线，且本地无缓存</h3>', {
+            return m || new Response('<h3>离线，且本地无缓存</h3>', {
               status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' }
-            }));
+            });
           });
-      });
-    }));
+      })
+    );
     return;
   }
 
