@@ -4,7 +4,7 @@
    - 静态资源（data/*.js、sw 自身）：缓存优先 + 后台更新
    改数据文件后请把 index.html 里的 VER 与下面的 VERSION 一起递增
 */
-var VERSION = 'v20';
+var VERSION = 'v21';
 var CACHE = 'mba-wb-' + VERSION;
 var SHELL = ['./', './index.html'];
 
