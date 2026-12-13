@@ -2369,7 +2369,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '23';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '24';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -4001,9 +4001,7 @@ window.__bootGz = function () {
                  '在浏览器菜单里选「安装应用 / 添加到桌面」'];
       } else {
         warn = '想要全屏、没有地址栏，请先用 Chrome 或 Edge 打开本页；只有支持安装的浏览器才有这个效果。';
-        steps = [isQuark
-                   ? '点右下角「三横线」菜单 → 找「添加到桌面」'
-                   : '点右上角菜单 → 找「添加到桌面 / 安装应用」',
+        steps = ['点浏览器菜单（⋮ 或 ≡，位置因版本而异）→ 找「添加到桌面」',
                  '桌面会出现「考研工作台」图标',
                  '这样加的是快捷方式，点开仍带地址栏'];
       }
