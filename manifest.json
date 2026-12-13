@@ -1,0 +1,29 @@
+{
+  "name": "MBA 管综英语备考工作台",
+  "short_name": "考研工作台",
+  "description": "199 管综 + 204 英语二：历年真题详解、写作方法与押题、考前必看清单。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4f46e5",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "历年真题", "short_name": "真题", "url": "./index.html?src=pwa#zhenti",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "管综写作", "short_name": "写作", "url": "./index.html?src=pwa#gzwrite",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "考前必看", "short_name": "考前", "url": "./index.html?src=pwa#kaoqian",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
