@@ -826,7 +826,29 @@
   border-radius: 8px; padding: 7px 12px; font-weight: 600; }
 .kq-links a:hover { background: #e0e7ff; }
 .kq-foot { margin-top: 14px; font-size: 11.5px; color: #94a3b8; line-height: 1.8; text-align: center; }
+/* —— 英语急救：四步杀 / 八大原则 / 作文模板 —— */
+.kq-4s { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; }
+.kq-4s > div { background: #f8fafc; border: 1px solid #e8eef6; border-radius: 10px; padding: 9px 11px; }
+.kq-4s h5 { margin: 0 0 4px; font-size: 12px; color: #4338ca; font-weight: 800; }
+.kq-4s p { margin: 0; font-size: 11.8px; line-height: 1.7; color: #475569; }
+.kq-pri { margin: 0; padding: 0; list-style: none; counter-reset: pri; }
+.kq-pri > li { position: relative; padding: 8px 0 8px 30px; border-top: 1px dashed #e8eef6; font-size: 12.8px; line-height: 1.72; color: #334155; }
+.kq-pri > li:first-child { border-top: 0; padding-top: 0; }
+.kq-pri > li:first-child:before { top: 1px; }
+.kq-pri > li:before { counter-increment: pri; content: counter(pri); position: absolute; left: 0; top: 9px; width: 20px; height: 20px;
+  border-radius: 6px; background: #eef2ff; color: #4338ca; font-size: 10.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; }
+.kq-pri b { color: #1e293b; }
+.kq-pri em { font-style: normal; color: #b91c1c; font-weight: 700; }
+.kq-code { margin: 9px 0 0; padding: 11px 13px; border-radius: 10px; background: #0f172a; color: #e2e8f0;
+  font-size: 11.8px; line-height: 1.95; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; }
+.kq-code .hl { color: #fbbf24; }
+.kq-code .cn { color: #94a3b8; }
+.kq-sub2 { margin: 14px 0 2px; font-size: 12.5px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 6px; }
+.kq-sub2:before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: #4f46e5; }
 @media (max-width: 480px) {
+  .kq-4s { grid-template-columns: 1fr; }
   .kq-hero { padding: 16px 15px 14px; border-radius: 13px; }
   .kq-hero h2 { font-size: 17px; }
   .kq-cd b { font-size: 28px; }
@@ -2369,7 +2391,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '25';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '26';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3625,6 +3647,102 @@ window.__bootGz = function () {
   }
 
   var CARDS = [
+
+    /* ---------- A. 英语阅读：四步杀 + 八大原则 ---------- */
+    '<section class="kq-card" id="kq-en1">',
+    '<h3 class="kq-red"><span class="kq-n">A</span>阅读：四步杀 + 八大原则<span class="kq-tag hot">40 分 / 要 28+</span></h3>',
+    '<p class="kq-lead">英语二阅读 4 篇 × 5 题 × 2 分 = <b>40 分</b>，错 6 个以内才到 28。原则不是知识，是<b>考场上的固定动作</b>——每道题 90 秒内必须走完这四步，不要凭感觉读。</p>',
+    '<div class="kq-sub2">四步杀（每题按顺序走完）</div>',
+    '<div class="kq-4s">',
+    '<div><h5>① 划关键词</h5><p>先看题干，圈出人名、数字、大写词、独特名词。带着它回原文扫，不要通读全文。</p></div>',
+    '<div><h5>② 原文定位</h5><p>按题号顺序往下找：第 1 题在前段，第 5 题在后段。找到含关键词或同义替换的那 1–2 句，划住。</p></div>',
+    '<div><h5>③ 比对选项</h5><p>拿定位句和四个选项做同义替换比对。能一一对应上的才是答案，多出来的信息是陷阱。</p></div>',
+    '<div><h5>④ 排除验证</h5><p>两个都像，选“原文改写更多”的，不选“原文原词更多”的。原词照抄基本是干扰项。</p></div>',
+    '</div>',
+    '<div class="kq-sub2">八大原则（做题时对号入座）</div>',
+    '<ol class="kq-pri">',
+    '<li><b>顺序原则</b>：题目顺序 ≈ 段落顺序，一题对应一段（主旨题除外）。卡住就跳，别在原地耗。</li>',
+    '<li><b>首末句原则</b>：段落首句、末句、文章首段是出题密集区。读不懂全文，先只读这些位置。</li>',
+    '<li><b>转折原则</b>：<em>but / however / yet / rather / in fact</em> 后面才是作者真实态度，几乎每次都考。</li>',
+    '<li><b>同义替换原则</b>：正确选项 = 原文的同义改写。<em>照抄原文原词</em>的选项要警惕。</li>',
+    '<li><b>例证原则</b>：问“举这个例子说明什么”，答案在例子的<b>前一句或后一句论点</b>，不在例子本身。</li>',
+    '<li><b>态度原则</b>：先判作者是褒、贬还是中立，选项方向必须一致；出现 <em>indifferent</em> 基本是错的。</li>',
+    '<li><b>指代原则</b>：<em>this / that / it / they / such</em> 往前一句找指代对象，细节题靠它定位。</li>',
+    '<li><b>排除原则</b>：绝对化（<em>all / only / never / must / completely</em>）、偷换概念、与原文相反、无中生有——直接划掉。</li>',
+    '</ol>',
+    '<p class="kq-note"><b>英语二和英语一的区别：</b>英语二更直白，同义替换更浅。<b>不要二次推理</b>——题干写 infer / imply / suggest，答案照样是原文某句的改写，想到第三层就错了。<br><b>主旨题</b>看首段末句 + 各段首句连起来读，正确选项一定覆盖全文，只覆盖一段的是干扰项。</p>',
+    '</section>',
+
+    /* ---------- B. 英语作文模板 ---------- */
+    '<section class="kq-card" id="kq-en2">',
+    '<h3 class="kq-grn"><span class="kq-n">B</span>作文：两套骨架 + 可换句<span class="kq-tag">25 分 / 直接背</span></h3>',
+    '<p class="kq-lead">小作文 10 分（约 100 词）、大作文 15 分（150 词以上）。<b>骨架不变，只换中间内容</b>——这是 6 天内唯一能在作文上确定拿分的方法。抄一遍、默一遍、写一篇，三步就够。</p>',
+
+    '<div class="kq-sub2">小作文骨架（书信，三段式）</div>',
+    '<pre class="kq-code">' + [
+      '<span class="cn">Dear ___,</span>',
+      '',
+      '<span class="hl">I am writing to</span> <span class="cn">[目的：express my views concerning / invite you to / apply for]</span> ___.',
+      '',
+      '<span class="hl">To begin with,</span> ___. <span class="hl">In addition,</span> ___.',
+      '',
+      '<span class="hl">I would be grateful if you could</span> ___.',
+      '',
+      '<span class="cn">Yours sincerely,</span>',
+      '<span class="cn">Li Ming</span>'
+    ].join('\n') + '</pre>',
+    '<p class="kq-lead" style="margin:10px 0 4px">开头句按体裁换，只换这一句：</p>',
+    '<table class="kq-tbl"><thead><tr><th>体裁</th><th>开头句</th></tr></thead><tbody>',
+    '<tr><td>建议信</td><td>express my views concerning ___</td></tr>',
+    '<tr><td>邀请信</td><td>invite you to attend ___</td></tr>',
+    '<tr><td>感谢信</td><td>express my sincere gratitude for ___</td></tr>',
+    '<tr><td>道歉信</td><td>apologize for ___</td></tr>',
+    '<tr><td>咨询信</td><td>ask for information about ___</td></tr>',
+    '<tr><td>推荐信</td><td>recommend ___ to you</td></tr>',
+    '<tr><td>投诉信</td><td>complain about ___</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note red"><b>通知（Notice）不套这封信。</b>标题写 <b>NOTICE</b> 或 <b>Volunteers Wanted</b> 居中，正文不写 Dear，落款写<b>单位</b>（如 The Student Union）+ 日期。看到“通知 / 招募 / 启事”就先换格式，每年都有人在这里丢分。</p>',
+
+    '<div class="kq-sub2">大作文骨架（图表，三段式）</div>',
+    '<pre class="kq-code">' + [
+      '<span class="hl">As is vividly depicted in the chart,</span> <span class="cn">[主体]</span>',
+      '<span class="hl">increased / declined remarkably from</span> ___ <span class="hl">in</span> ___ <span class="hl">to</span> ___ <span class="hl">in</span> ___.',
+      '',
+      '<span class="hl">Several factors may account for this trend.</span>',
+      '<span class="hl">To begin with,</span> ___. <span class="hl">In addition,</span> ___.',
+      '',
+      '<span class="hl">Taking all these factors into consideration,</span>',
+      '<span class="hl">it is reasonable to predict that</span> ___ .'
+    ].join('\n') + '</pre>',
+    '<p class="kq-lead" style="margin:10px 0 4px">字数不够就加这句（第二组数据对比，任何图表都能用）：</p>',
+    '<pre class="kq-code"><span class="hl">Meanwhile, the figure of</span> ___ <span class="hl">rose from</span> ___ <span class="hl">to</span> ___<span class="hl">, which further confirms the tendency.</span></pre>',
+    '<p class="kq-lead" style="margin:10px 0 4px">原因句挑 2 条，不要全用：</p>',
+    '<ol class="kq-pri">',
+    '<li>With the rapid development of the economy, people have more disposable income than before.</li>',
+    '<li>The widespread use of the Internet has changed the way people live and work.</li>',
+    '<li>An increasing number of people begin to attach great importance to ___ .</li>',
+    '<li>The government has made great efforts to promote ___ .</li>',
+    '<li>Compared with the past, people are more willing to spend money on ___ .</li>',
+    '</ol>',
+    '<p class="kq-note"><b>评分三条硬线：</b>① 字数不够直接扣档（小作文 90 词以下、大作文 140 词以下都危险）；② 段首句必须成句，不要写半截；③ 时态统一，图表描述用一般过去时，原因分析和结论用一般现在时。<br><b>关于“预测”：</b>大作文大概率仍是变化类图表（消费 / 生活方式 / 服务使用量的年度变化），小作文大概率仍是书信（建议、邀请优先）。但预测只是概率，<b>骨架才是确定收益</b>——把上面两套默写到不看稿，比猜题有用得多。</p>',
+    '</section>',
+
+    /* ---------- C. 最后 6 天怎么用 ---------- */
+    '<section class="kq-card" id="kq-plan">',
+    '<h3><span class="kq-n">C</span>考前 6 天分配<span class="kq-tag">照这个走</span></h3>',
+    '<p class="kq-lead">只剩 6 天，收益排序是：<b>真题手感 &gt; 作文背熟 &gt; 阅读原则 &gt; 任何新课</b>。不要在这时候开新内容，也不要去买 10 小时的课。</p>',
+    '<table class="kq-tbl"><thead><tr><th>日期</th><th>今晚起照做</th></tr></thead><tbody>',
+    '<tr><td>12/13 日</td><td>背八大原则 → <b>立刻做 1 篇阅读验证</b>（边做边标用了哪条）→ 抄 1 遍小作文骨架</td></tr>',
+    '<tr><td>12/14 一</td><td>阅读 2 篇（限时 18 分钟/篇）+ <b>写 1 篇建议信</b>，对照骨架改</td></tr>',
+    '<tr><td>12/15 二</td><td>阅读 2 篇 + <b>写 1 篇图表大作文</b>，只求结构完整不求华丽</td></tr>',
+    '<tr><td>12/16 三</td><td>新题型 1 套 + 翻译 1 套 + 两篇作文各默写一遍</td></tr>',
+    '<tr><td>12/17 四</td><td><b>整套英语二真题限时 3 小时</b>（14:00–17:00，和考试同时间段），练答题卡节奏</td></tr>',
+    '<tr><td>12/18 五</td><td><b>不做新题</b>。只做三件：翻错题、默模板、按必带清单收拾文具。22:30 前睡</td></tr>',
+    '<tr><td>12/19 六</td><td>考试。上午管综，下午英语二，一天结束</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note red"><b>一张判断：</b>海报里卖的三样——作文模板、阅读八大原则、作文讲解——<b>本页已经全部覆盖，而且不需要 10 小时</b>。1699 元在只剩 6 天时买不到提分，只会买来焦虑和一张看不完的课表。这笔钱留着，考完请自己吃顿好的。</p>',
+    '</section>',
+
     /* ---------- 1. 准考证 ---------- */
     '<section class="kq-card" id="kq-zkz">',
     '<h3 class="kq-red"><span class="kq-n">1</span>先拿准考证<span class="kq-tag hot">12/9 已开放</span></h3>',
@@ -3769,6 +3887,7 @@ window.__bootGz = function () {
   }
 
   var TABS = [
+    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-plan', '6 天分配'],
     ['kq-zkz', '准考证'], ['kq-list', '必带清单'], ['kq-time', '当天时间轴'],
     ['kq-rule', '考场红线'], ['kq-sheet', '答题卡'], ['kq-risk', '突发情况'], ['kq-off', '官方入口']
   ];
