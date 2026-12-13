@@ -42,6 +42,8 @@
     background: rgba(15,23,42,.45); }
   .pwa-sheet { position: fixed; left: 12px; right: 12px; z-index: 9998;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - 24px - env(safe-area-inset-bottom, 0px)); overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     max-width: 520px; margin: 0 auto; background: #fff; color: #1e293b; border-radius: 16px;
     padding: 20px 20px calc(16px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 18px 50px rgba(15,23,42,.28); font-size: 13.5px; line-height: 1.75; }
@@ -56,6 +58,14 @@
   .pwa-sheet .act button.pri { background: #4f46e5; border-color: #4f46e5; color: #fff; }
   .pwa-sheet .x { position: absolute; right: 12px; top: 8px; border: 0; background: none;
     font-size: 22px; line-height: 1; color: #cbd5e1; cursor: pointer; }
+  .pwa-sheet .warn { background: #fef3c7; color: #92400e; border-radius: 8px;
+    padding: 8px 10px; font-size: 12.5px; line-height: 1.6; margin: 0 0 10px; }
+  .pwa-sheet .tip { background: #eef2ff; color: #3730a3; border-radius: 8px;
+    padding: 8px 10px; font-size: 12.5px; line-height: 1.6; margin-top: 8px; }
+  .pwa-sheet .urlbox { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    border-radius: 8px; padding: 9px 10px; font-family: Consolas, Menlo, monospace;
+    font-size: 12px; line-height: 1.55; margin: 0 0 8px; word-break: break-all;
+    -webkit-user-select: all; user-select: all; }
   .hero .day { margin-top: 14px; display: inline-block; background: rgba(255,255,255,.18);
     padding: 5px 14px; border-radius: 20px; font-size: 13px; }
   .wrap { max-width: 1140px; margin: -28px auto 40px; padding: 0 18px; position: relative; z-index: 2; }
@@ -2359,7 +2369,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '22';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '23';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3869,34 +3879,93 @@ window.__bootGz = function () {
 
   var iOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && ('ontouchend' in document));
   var isSafari = /Safari/.test(ua) && !/Chrome|CriOS|FxiOS|MicroMessenger|QQBrowser|Quark|UCBrowser|baidubrowser/i.test(ua);
-  var deferred = null, mask = null, sheet = null;
+  var isWx = /MicroMessenger/i.test(ua);
+  var isQuark = /Quark/i.test(ua);
+  var deferred = null, mask = null, sheet = null, tipEl = null;
 
   btn.hidden = false;
-  if (iOS) btn.textContent = '＋ 添加到主屏幕';
+  btn.textContent = iOS ? '＋ 添加到主屏幕' : '＋ 装到手机桌面';
+
+  /* 1.5 秒后仍没有安装事件，说明这个浏览器不支持一键安装，按钮文案改口径 */
+  var settle = setTimeout(function () {
+    if (!iOS && !deferred && btn) btn.textContent = '＋ 添加到手机桌面';
+  }, 1500);
 
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e;
+    e.preventDefault();
+    deferred = e;
+    clearTimeout(settle);
     btn.textContent = '＋ 装到手机桌面';
     btn.hidden = false;
   });
   window.addEventListener('appinstalled', function () {
     btn.hidden = true; deferred = null; closeSheet();
-    if (window.Player && Player.speak) { /* 不打扰，静默处理 */ }
   });
 
   function el(tag, cls, txt) {
     var d = document.createElement(tag);
     if (cls) d.className = cls;
-    if (txt) d.textContent = txt;
+    if (txt != null) d.textContent = txt;
     return d;
   }
   function closeSheet() {
     if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
     if (mask && mask.parentNode) mask.parentNode.removeChild(mask);
-    sheet = null; mask = null;
+    sheet = null; mask = null; tipEl = null;
   }
+  function tip(msg) {
+    if (!sheet) return;
+    if (!tipEl || !tipEl.parentNode) tipEl = el('div', 'tip');
+    tipEl.textContent = msg;
+    var act = sheet.querySelector('.act');
+    if (act) sheet.insertBefore(tipEl, act);
+    else sheet.appendChild(tipEl);
+  }
+  function pageUrl() {
+    return location.protocol + '//' + location.host + location.pathname;
+  }
+  function copyUrl() {
+    var url = pageUrl();
+    function ok() { tip('网址已复制，粘贴到 Chrome 或 Edge 打开即可'); }
+    function showUrlBox() {
+      if (!sheet) return;
+      var box = sheet.querySelector('.urlbox');
+      if (!box) {
+        box = el('div', 'urlbox', url);
+        box.setAttribute('tabindex', '0');
+        var act = sheet.querySelector('.act');
+        sheet.insertBefore(box, act);
+      }
+      try {
+        var rg = document.createRange();
+        rg.selectNodeContents(box);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(rg);
+      } catch (e) {}
+      tip('网址已选中，长按复制后到 Chrome 或 Edge 打开');
+    }
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, url.length);
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (x) { done = false; }
+      document.body.removeChild(ta);
+      if (done) ok();
+      else showUrlBox();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, fb);
+    } else { fb(); }
+  }
+
   function openSheet() {
     if (sheet) return;
+    tipEl = null;
     mask = el('div', 'pwa-mask');
     mask.addEventListener('click', closeSheet);
     sheet = el('div', 'pwa-sheet');
@@ -3906,23 +3975,41 @@ window.__bootGz = function () {
     x.addEventListener('click', closeSheet);
     sheet.appendChild(x);
 
-    sheet.appendChild(el('h4', null, '装到手机桌面'));
-    sheet.appendChild(el('div', 'sub', '装好后点图标直接全屏打开，不用再输网址；联网打开过一次，之后离线也能用。'));
+    sheet.appendChild(el('h4', null, iOS ? '添加到主屏幕' : '装到手机桌面'));
 
-    var ol = el('ol'), steps, i, li;
+    var ol = el('ol'), steps, warn = '', i, li;
     if (iOS) {
+      sheet.appendChild(el('div', 'sub', '装好后点图标全屏打开，不用再输网址；联网打开过一次，之后离线也能用。'));
       steps = isSafari
         ? ['点底部的「分享」按钮（方框向上箭头）',
            '在列表里选「添加到主屏幕」',
            '名称保持「考研工作台」，点右上角「添加」']
-        : ['这个浏览器加不了图标。复制上面的网址，<b>用 Safari 打开</b>',
+        : ['这个浏览器加不了图标，复制下面的网址，<b>用 Safari 打开</b>',
            '在 Safari 点底部的「分享」按钮',
            '选「添加到主屏幕」→ 点「添加」'];
-    } else {
-      steps = ['点下面的「安装」，或在浏览器菜单里选「添加到桌面 / 安装应用」',
+    } else if (deferred) {
+      sheet.appendChild(el('div', 'sub', '点下面的「立刻安装」即可。装好后点图标全屏打开，联网一次之后离线也能用。'));
+      steps = ['点下面的「安装」，或浏览器菜单里选「安装应用」',
                '确认后桌面会出现「考研工作台」图标',
                '以后点图标就是全屏，没有地址栏'];
+    } else {
+      sheet.appendChild(el('div', 'sub', '当前浏览器没有提供一键安装入口，需要手动添加。'));
+      if (isWx) {
+        warn = '微信内不能安装。请点右上角「···」→「在浏览器打开」，再用 Chrome 或 Edge 添加。';
+        steps = ['点右上角「···」',
+                 '选「在浏览器打开」',
+                 '在浏览器菜单里选「安装应用 / 添加到桌面」'];
+      } else {
+        warn = '想要全屏、没有地址栏，请先用 Chrome 或 Edge 打开本页；只有支持安装的浏览器才有这个效果。';
+        steps = [isQuark
+                   ? '点右下角「三横线」菜单 → 找「添加到桌面」'
+                   : '点右上角菜单 → 找「添加到桌面 / 安装应用」',
+                 '桌面会出现「考研工作台」图标',
+                 '这样加的是快捷方式，点开仍带地址栏'];
+      }
     }
+    if (warn) sheet.appendChild(el('div', 'warn', warn));
+
     for (i = 0; i < steps.length; i++) {
       li = document.createElement('li');
       li.innerHTML = steps[i];
@@ -3931,16 +4018,33 @@ window.__bootGz = function () {
     sheet.appendChild(ol);
 
     var act = el('div', 'act');
-    var go = el('button', 'pri', iOS ? '知道了' : '立刻安装');
-    go.setAttribute('type', 'button');
-    go.addEventListener('click', function () {
-      if (!deferred) { closeSheet(); return; }
-      deferred.prompt();
-      deferred.userChoice && deferred.userChoice.then(function () {
-        deferred = null; closeSheet();
+    var copy = el('button', null, '复制网址');
+    copy.setAttribute('type', 'button');
+    copy.addEventListener('click', copyUrl);
+
+    var go;
+    if (!iOS && deferred) {
+      go = el('button', 'pri', '立刻安装');
+      go.setAttribute('type', 'button');
+      go.addEventListener('click', function () {
+        if (!deferred) { tip('这个浏览器没有安装入口，请按上面的步骤手动添加'); return; }
+        var closed = false;
+        function fin() { if (closed) return; closed = true; deferred = null; closeSheet(); }
+        try { deferred.prompt(); }
+        catch (err) { tip('系统没有弹出安装框，请按上面的步骤手动添加'); return; }
+        var choice = deferred.userChoice;
+        if (choice && choice.then) choice.then(fin, fin);
+        setTimeout(fin, 4000);
       });
-    });
-    act.appendChild(go);
+      act.appendChild(copy);
+      act.appendChild(go);
+    } else {
+      go = el('button', 'pri', '知道了');
+      go.setAttribute('type', 'button');
+      go.addEventListener('click', closeSheet);
+      act.appendChild(copy);
+      act.appendChild(go);
+    }
     sheet.appendChild(act);
 
     document.body.appendChild(mask);
