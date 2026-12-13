@@ -2369,7 +2369,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '24';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '25';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -2534,12 +2534,8 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
 
   /* 离线缓存：第二次打开不再走网络 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    var hadCtrl = !!navigator.serviceWorker.controller;
-    var reloading = false;
-    /* 新版 Service Worker 接管后自动刷新一次，避免「明明更新了却还是旧界面」 */
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (hadCtrl && !reloading) { reloading = true; location.reload(); }
-    });
+    /* 不自动刷新：新 SW 激活后，下一次打开自然取到新版（导航走网络优先）。
+       自动 reload 会在用户点击或做题的瞬间把页面重置，反而像「点了没反应」。 */
     window.addEventListener('load', function () {
       setTimeout(function () {
         try {
@@ -4001,7 +3997,7 @@ window.__bootGz = function () {
                  '在浏览器菜单里选「安装应用 / 添加到桌面」'];
       } else {
         warn = '想要全屏、没有地址栏，请先用 Chrome 或 Edge 打开本页；只有支持安装的浏览器才有这个效果。';
-        steps = ['点浏览器菜单（⋮ 或 ≡，位置因版本而异）→ 找「添加到桌面」',
+        steps = ['点浏览器菜单（⋮ 或 ≡，位置因版本而异）→ 找「安装应用」或「添加到桌面」',
                  '桌面会出现「考研工作台」图标',
                  '这样加的是快捷方式，点开仍带地址栏'];
       }
