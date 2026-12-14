@@ -2391,7 +2391,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '26';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '27';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3729,18 +3729,26 @@ window.__bootGz = function () {
 
     /* ---------- C. 最后 6 天怎么用 ---------- */
     '<section class="kq-card" id="kq-plan">',
-    '<h3><span class="kq-n">C</span>考前 6 天分配<span class="kq-tag">照这个走</span></h3>',
-    '<p class="kq-lead">只剩 6 天，收益排序是：<b>真题手感 &gt; 作文背熟 &gt; 阅读原则 &gt; 任何新课</b>。不要在这时候开新内容，也不要去买 10 小时的课。</p>',
-    '<table class="kq-tbl"><thead><tr><th>日期</th><th>今晚起照做</th></tr></thead><tbody>',
-    '<tr><td>12/13 日</td><td>背八大原则 → <b>立刻做 1 篇阅读验证</b>（边做边标用了哪条）→ 抄 1 遍小作文骨架</td></tr>',
-    '<tr><td>12/14 一</td><td>阅读 2 篇（限时 18 分钟/篇）+ <b>写 1 篇建议信</b>，对照骨架改</td></tr>',
-    '<tr><td>12/15 二</td><td>阅读 2 篇 + <b>写 1 篇图表大作文</b>，只求结构完整不求华丽</td></tr>',
-    '<tr><td>12/16 三</td><td>新题型 1 套 + 翻译 1 套 + 两篇作文各默写一遍</td></tr>',
-    '<tr><td>12/17 四</td><td><b>整套英语二真题限时 3 小时</b>（14:00–17:00，和考试同时间段），练答题卡节奏</td></tr>',
-    '<tr><td>12/18 五</td><td><b>不做新题</b>。只做三件：翻错题、默模板、按必带清单收拾文具。22:30 前睡</td></tr>',
-    '<tr><td>12/19 六</td><td>考试。上午管综，下午英语二，一天结束</td></tr>',
+    '<h3><span class="kq-n">C</span>考前 5 天 · 资料分配<span class="kq-tag">照这个走</span></h3>',
+    '<p class="kq-lead">手上的 6 份资料<b>大量重叠</b>：大作文模板有三套不同版本，小作文范文又是第四套编号。全背等于不背。<b>选一套、背到默写、其余只当对照</b>。</p>',
+    '<div class="kq-sub2">资料取舍（先定这四条，再排时间）</div>',
+    '<ul class="kq-list">',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>主背：预测讲义.docx</b><small>唯一给出“每个空填什么词”的表格，考场不会犹豫；开头五式 + 二段三层 + 三段三句，自成闭环</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">✓</span><span><b>对照：整理版全篇.pdf</b><small>同一体系的简化版。主模板某句背不下来时，用它降级替换，不要两套混背</small></span></li>',
+    '<li class="kq-no"><span class="kq-ico">✕</span><span><b>放弃：大作文精华速成版.docx</b><small>内容是图片，与上面同源且三套措辞互斥；临考换新模板风险大于收益</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>小作文预测题.pdf 只取题目与要点</b><small>6 篇范文用的是 A1+B1+C1 编号体系，句子和你背的模板不同源。<b>看它考什么、写哪几点，句子不要背</b>，否则考场串稿</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">!</span><span><b>翻译指南.docx 只取两块</b><small>41 个熟词僻义 + 8 个技巧标题；133 条高频词表放弃，边际收益低于同样时间做一篇阅读</small></span></li>',
+    '</ul>',
+    '<div class="kq-sub2">5 天排期（英语每天 2 小时，其余给管综）</div>',
+    '<table class="kq-tbl"><thead><tr><th style="width:56px">日期</th><th>英语 2 小时</th><th style="width:104px">管综</th></tr></thead><tbody>',
+    '<tr><td>12/14 一</td><td>大作文<b>第一段 C 式（动态图表）+ D 式（静态图表）</b>，各默写 2 遍</td><td>数学真题 1 套</td></tr>',
+    '<tr><td>12/15 二</td><td>第一段 <b>A / B / G 式</b> + 点题句 + E/F 补充句；小作文<b>建议类</b>骨架</td><td>逻辑 1 套 + 论证 1 篇</td></tr>',
+    '<tr><td>12/16 三</td><td><b>二段三层 + 三段三句</b>；写完整大作文 1 篇（用 2024 真题图表）</td><td>错题 + 论说文 1 篇</td></tr>',
+    '<tr><td>12/17 四</td><td><b>整套英语二真题限时 14:00–17:00</b>，与考试同时间段</td><td>上午管综真题 1 套</td></tr>',
+    '<tr><td>12/18 五</td><td>小作文 3 篇（咨询 / 邀请 / 道歉）各默 1 遍；翻译熟词僻义扫读；<b>不做新题</b></td><td>翻错题、整文具</td></tr>',
+    '<tr><td>12/19 六</td><td colspan="2">考试。上午管综，下午英语二，一天结束</td></tr>',
     '</tbody></table>',
-    '<p class="kq-note red"><b>一张判断：</b>海报里卖的三样——作文模板、阅读八大原则、作文讲解——<b>本页已经全部覆盖，而且不需要 10 小时</b>。1699 元在只剩 6 天时买不到提分，只会买来焦虑和一张看不完的课表。这笔钱留着，考完请自己吃顿好的。</p>',
+    '<p class="kq-note red"><b>核心判断：</b>这 6 份资料加起来约 40 页、上百个表格，5 天全过一遍是不可能的。真正需要背到<b>不看稿能默写</b>的只有约 700 词：第一段五式 + 二段三层 + 三段三句 + 小作文三类骨架。其余全部是参考资料，看一眼知道有这回事即可。</p>',
     '</section>',
 
     /* ---------- 1. 准考证 ---------- */
@@ -3887,7 +3895,7 @@ window.__bootGz = function () {
   }
 
   var TABS = [
-    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-plan', '6 天分配'],
+    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-plan', '资料分配'],
     ['kq-zkz', '准考证'], ['kq-list', '必带清单'], ['kq-time', '当天时间轴'],
     ['kq-rule', '考场红线'], ['kq-sheet', '答题卡'], ['kq-risk', '突发情况'], ['kq-off', '官方入口']
   ];
