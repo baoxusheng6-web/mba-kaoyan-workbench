@@ -5,7 +5,7 @@
    - 图标与 manifest 计入首屏壳，装到桌面后即使断网也有图标
    改数据文件后请把 index.html 里的 VER 与下面的 VERSION 一起递增
 */
-var VERSION = 'v26';
+var VERSION = 'v27';
 var CACHE = 'mba-wb-' + VERSION;
 var SHELL = ['./', './index.html', './manifest.json',
              './icons/icon-180.png', './icons/icon-192.png',
