@@ -543,7 +543,22 @@
   .gz-sol-h { font-size: 12.5px; font-weight: 700; color: #3730a3; letter-spacing: .5px; margin-bottom: 6px;
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .gz-sol-h span { font-size: 11.5px; font-weight: 400; color: #8b93a7; letter-spacing: 0; }
-  .gz-sol-txt { white-space: pre-wrap; font-size: 13.5px; line-height: 1.9; }
+  .gz-sol-txt { font-size: 13.5px; line-height: 1.8; }
+  /* 本题详解分段：标签色块 + 一眼秒杀/步骤/易错 各有着色 */
+  .sol-seg { padding: 3px 0; }
+  .sol-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #818cf8;
+    border-radius: 5px; padding: 1px 6px; margin-right: 7px; vertical-align: 1px; line-height: 1.5; }
+  .seg-kd .sol-tag { background: #64748b; }
+  .seg-kd .sol-tx { color: #475569; font-weight: 600; }
+  .seg-one { background: #fff7e6; border-left: 3px solid #f59e0b; border-radius: 0 8px 8px 0;
+    padding: 7px 9px; margin: 6px 0 8px; }
+  .seg-one .sol-tag { background: #d97706; }
+  .seg-one .sol-tx { color: #7c2d12; font-weight: 600; }
+  .seg-step .sol-tag { background: #2563eb; }
+  .seg-err .sol-tag { background: #e11d48; }
+  .seg-err .sol-tx { color: #881337; }
+  .seg-tip .sol-tag { background: #059669; }
+  .seg-tip .sol-tx { color: #065f46; }
   /* 模块顶部的题型方法（按题型去重，只出现一次） */
   .gz-lib { margin: 0 0 14px; border: 1px solid #ddd6fe; border-radius: 11px; background: #faf8ff; }
   .gz-lib > summary { cursor: pointer; padding: 10px 12px; font-size: 13px; color: #5b21b6;
@@ -571,6 +586,12 @@
   .gzm-list li { margin-bottom: 3px; }
   .gzm-base { background: #f0fdf4; color: #065f46; padding: 8px 10px; border-radius: 7px; }
   .gzm-base b { background: #10b981; }
+  /* 一眼秒杀：看到什么 → 马上做什么 */
+  .gzm-one-wrap { background: #fffbeb; border: 1px solid #fde68a; border-radius: 9px; padding: 8px 10px 6px; }
+  .gzm-one-wrap > b { background: #d97706 !important; }
+  .gzm-one { margin: 2px 0 0; padding-left: 18px; list-style: none; }
+  .gzm-one li { position: relative; margin-bottom: 6px; font-size: 13px; line-height: 1.75; color: #1f2937; }
+  .gzm-one li::before { content: "\26A1"; position: absolute; left: -17px; font-size: 11px; color: #d97706; }
 
   /* ===== 关键词高亮 ===== */
   mark.h-r { background: linear-gradient(transparent 58%, #fde2e1 58%); color: #b91c1c; font-weight: 700;
@@ -2404,7 +2425,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '28';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '29';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3041,9 +3062,36 @@ window.__bootGz = function () {
   }
   function sanitizeHTML(x) { return x; }
 
-  // 题型方法正文（思路 / 步骤 / 技巧 / 易错 / 必记）
+  /* 本题详解排版：把【标签】开头的内容拆成带色块的小段，手机上好扫读 */
+  function solHTML(t) {
+    var lines = String(t || '').split('\n'), out = '';
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (!ln) continue;
+      var m = ln.match(/^(\u3010[^\u3011]{1,8}\u3011)\s*([\s\S]*)$/);
+      if (m) {
+        var tag = m[1], rest = m[2], cls = 'sol-seg';
+        if (tag.indexOf('\u4e00\u773c\u79d2\u6740') >= 0) cls += ' seg-one';
+        else if (tag.indexOf('\u6b65\u9aa4') >= 0) cls += ' seg-step';
+        else if (tag.indexOf('\u6613\u9519') >= 0) cls += ' seg-err';
+        else if (tag.indexOf('\u6280\u5de7') >= 0) cls += ' seg-tip';
+        else if (tag.indexOf('\u8003\u70b9') >= 0) cls += ' seg-kd';
+        out += '<div class="' + cls + '"><span class="sol-tag">' + esc(tag.slice(1, -1)) + '</span><span class="sol-tx">' + esc(rest) + '</span></div>';
+      } else {
+        out += '<div class="sol-seg"><span class="sol-tx">' + esc(ln) + '</span></div>';
+      }
+    }
+    return out;
+  }
+
+  // 题型方法正文（一眼秒杀 / 思路 / 步骤 / 技巧 / 易错 / 必记）
   function methodBodyHTML(mm) {
     var b = '';
+    if (mm.oneshot && mm.oneshot.length) {
+      b += '<div class="gzm-p gzm-one-wrap"><b>\u4e00\u773c\u79d2\u6740</b><ul class="gzm-one">';
+      for (var oi = 0; oi < mm.oneshot.length; oi++) b += '<li>' + esc(mm.oneshot[oi]) + '</li>';
+      b += '</ul></div>';
+    }
     if (mm.mark) b += '<p class="gzm-p"><b>\u600e\u4e48\u8ba4\u51fa\u6765</b>' + esc(mm.mark) + '</p>';
     if (mm.route) b += '<p class="gzm-p"><b>\u7b2c\u4e00\u53cd\u5e94</b>' + esc(mm.route) + '</p>';
     if (mm.steps && mm.steps.length) {
@@ -3082,9 +3130,9 @@ window.__bootGz = function () {
     }
     if (!tps.length) return '';
     var h = '<details class="gz-lib"><summary><b>\u672c\u6a21\u5757\u9898\u578b\u65b9\u6cd5</b>' +
-      '<span class="gz-lib-sub">' + tps.length + ' \u7c7b\u9898\u578b\u00b7\u6bcf\u4e2a\u9898\u578b\u53ea\u8bf4\u4e00\u6b21<\/span><\/summary><div class="gz-lib-b">';
+      '<span class="gz-lib-sub">' + tps.length + ' \u7c7b\u9898\u578b\u00b7\u70b9\u5f00\u770b\u6bcf\u7c7b\u300c\u4e00\u773c\u79d2\u6740\u300d<\/span><\/summary><div class="gz-lib-b">';
     for (var j = 0; j < tps.length; j++) {
-      h += '<details class="gz-mth"><summary>' + esc(tps[j]) + ' \u00b7 \u600e\u4e48\u8ba4 / \u7b2c\u4e00\u6b65 / \u6b65\u9aa4 / \u6613\u9519</summary>' +
+      h += '<details class="gz-mth"><summary>' + esc(tps[j]) + ' \u00b7 \u4e00\u773c\u79d2\u6740 / \u6b65\u9aa4 / \u6613\u9519</summary>' +
         '<div class="gz-mth-b">' + methodBodyHTML(lib[tps[j]]) + '</div></details>';
     }
     return h + '</div></details>';
@@ -3445,7 +3493,7 @@ window.__bootGz = function () {
         var solCls = q.sol ? 'gz-sol show' : 'gz-sol show gz-sol-empty';
         h += '<div class="' + solCls + '">';
         if (q.sol) {
-          h += '<div class="gz-sol-h"><b>\u672c\u9898\u8be6\u89e3</b><span>\u9010\u6b65\u770b\u5b8c\u518d\u505a\u4e0b\u4e00\u9898</span></div><div class="gz-sol-txt">' + esc(q.sol) + '</div>';
+          h += '<div class="gz-sol-h"><b>\u672c\u9898\u8be6\u89e3</b><span>\u9010\u6b65\u770b\u5b8c\u518d\u505a\u4e0b\u4e00\u9898</span></div><div class="gz-sol-txt">' + solHTML(q.sol) + '</div>';
         } else {
           h += '<div class="gz-sol-h"><b>\u672c\u9898\u8be6\u89e3</b></div><div class="gz-sol-txt">\u5b98\u65b9\u672a\u516c\u5e03\u672c\u9898\u8be6\u89e3\uff0c\u7b54\u6848\u4ee5\u5b98\u65b9\u4e3a\u51c6\u3002\u53ef\u5148\u770b\u672c\u6a21\u5757\u9876\u90e8\u300c\u672c\u6a21\u5757\u9898\u578b\u65b9\u6cd5\u300d\u91cc\u5bf9\u5e94\u9898\u578b\u7684\u901a\u7528\u89e3\u6cd5\uff0c\u518d\u81ea\u5df1\u63a8\u4e00\u904d\u3002</div>';
         }
