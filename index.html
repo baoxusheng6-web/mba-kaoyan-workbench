@@ -827,6 +827,7 @@
 .kq-tbl th { text-align: left; font-size: 11.5px; color: #64748b; font-weight: 600; padding: 0 8px 6px 0; white-space: nowrap; }
 .kq-tbl td { padding: 7px 8px 7px 0; border-top: 1px solid #eef2f7; color: #334155; vertical-align: top; line-height: 1.65; }
 .kq-tbl td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: #1e293b; font-weight: 600; }
+.kq-tbl small { display: block; color: #64748b; font-size: 11.5px; margin-top: 2px; line-height: 1.65; }
 .kq-list { margin: 0; padding: 0; list-style: none; }
 .kq-list li { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px dashed #e8eef6; font-size: 12.8px; line-height: 1.65; color: #334155; }
 .kq-list li:first-child { border-top: 0; padding-top: 0; }
@@ -2425,7 +2426,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '29';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '30';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3814,6 +3815,95 @@ window.__bootGz = function () {
     '<p class="kq-note"><b>评分三条硬线：</b>① 字数不够直接扣档（小作文 90 词以下、大作文 140 词以下都危险）；② 段首句必须成句，不要写半截；③ 时态统一，图表描述用一般过去时，原因分析和结论用一般现在时。<br><b>关于“预测”：</b>大作文大概率仍是变化类图表（消费 / 生活方式 / 服务使用量的年度变化），小作文大概率仍是书信（建议、邀请优先）。但预测只是概率，<b>骨架才是确定收益</b>——把上面两套默写到不看稿，比猜题有用得多。</p>',
     '</section>',
 
+    /* ---------- B2. 预测作文（简单词好背版） ---------- */
+    '<section class="kq-card" id="kq-yc">',
+    '<h3 class="kq-grn"><span class="kq-n">B2</span>预测作文：2 篇简单版<span class="kq-tag hot">今天背这两篇</span></h3>',
+    '<p class="kq-lead">截图里的两道预测题——小作文<b>邀请参加读书周</b>、大作文<b>生态环境保护</b>。下面这版<b>故意只用简单词</b>：每句不超过 12 词，没有长从句，单词都是初中词。先记中文意思，再逐句背英文，每篇 10 句左右。</p>',
+
+    '<div class="kq-sub2">① 小作文 · 预测题 2：邀请参加读书周（10 分 / 约 100 词）</div>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>预测指数</td><td>★★★★（邀请 + 介绍类，高频）</td></tr>',
+    '<tr><td>题型</td><td>邮件（介绍活动 + 邀请参加）</td></tr>',
+    '<tr><td>称呼 / 落款</td><td>Dear friends, &nbsp;/&nbsp; Yours sincerely, Li Ming</td></tr>',
+    '<tr><td>写什么</td><td>① 介绍读书周 ② 邀请留学生参加</td></tr>',
+    '<tr><td>主题词</td><td><b>the Reading Week</b> 读书周</td></tr>',
+    '<tr><td>可用词</td><td>book fair 书展 · lectures 讲座 · share books 分享好书</td></tr>',
+    '</tbody></table>',
+    '<div class="kq-sub2">中文思路（先记住这 3 步）</div>',
+    '<ol class="kq-pri">',
+    '<li><b>自我介绍 + 目的</b>：我是学生会的李明，写信告诉你读书周，并邀请你参加。</li>',
+    '<li><b>活动内容</b>：5 月 10–16 日校图书馆；有书展、讲座；可以带书来分享。</li>',
+    '<li><b>再次邀请</b>：希望你来，想来告诉我，期待见到你。</li>',
+    '</ol>',
+    '<div class="kq-sub2">范文（简单词版，全篇约 115 词）</div>',
+    '<pre class="kq-code">' + [
+      '<span class="cn">Dear friends,</span>',
+      '',
+      'I am Li Ming from the Student Union. <span class="hl">I am writing to tell you about</span> our Reading Week. <span class="hl">I would like to invite you to join us</span>.',
+      '',
+      'Reading Week <span class="hl">will be held from</span> May 10 <span class="hl">to</span> May 16 in the school library. During the week, we will have <span class="hl">a book fair</span> and some interesting <span class="hl">lectures</span>. You can also bring your favourite books and <span class="hl">share them with others</span>. I am sure you will find a good book and make new friends here.',
+      '',
+      'I hope you can <span class="hl">take part in</span> these activities. Please let me know if you want to come. <span class="hl">I am looking forward to seeing you</span> there.',
+      '',
+      '<span class="cn">Yours sincerely,</span>',
+      '<span class="cn">Li Ming</span>'
+    ].join('\n') + '</pre>',
+    '<div class="kq-sub2">逐句背（10 句，看着中文说英文）</div>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>①</td><td>I am Li Ming from the Student Union.<small>我是学生会的李明。</small></td></tr>',
+    '<tr><td>②</td><td>I am writing to tell you about our Reading Week.<small>写信是想告诉你我们的读书周。</small></td></tr>',
+    '<tr><td>③</td><td>I would like to invite you to join us.<small>我想邀请你加入我们。</small></td></tr>',
+    '<tr><td>④</td><td>It will be held from May 10 to May 16 in the school library.<small>活动 5 月 10 日到 16 日在校图书馆举行。</small></td></tr>',
+    '<tr><td>⑤</td><td>During the week, we will have a book fair and some interesting lectures.<small>期间有书展和几场有趣的讲座。</small></td></tr>',
+    '<tr><td>⑥</td><td>You can also bring your favourite books and share them with others.<small>你也可以带喜欢的书来和大家分享。</small></td></tr>',
+    '<tr><td>⑦</td><td>I am sure you will find a good book and make new friends here.<small>相信你会找到好书、交到新朋友。</small></td></tr>',
+    '<tr><td>⑧</td><td>I hope you can take part in these activities.<small>希望你能参加这些活动。</small></td></tr>',
+    '<tr><td>⑨</td><td>Please let me know if you want to come.<small>想来请告诉我。</small></td></tr>',
+    '<tr><td>⑩</td><td>I am looking forward to seeing you there.<small>期待在那里见到你。</small></td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>生词只有 6 个：</b>hold 举办 · book fair 书展 · lecture 讲座 · share 分享 · take part in 参加 · look forward to 期待。<b>换题只改 3 处</b>：活动名（Reading Week → Healthy Lifestyle Week 等）、时间地点、两个活动内容；其余句子原样搬。</p>',
+
+    '<div class="kq-sub2">② 大作文 · 预测题 4：生态环境保护（15 分 / 150 词以上）</div>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>预测指数</td><td>★★★★（折线图·多年变化）</td></tr>',
+    '<tr><td>主题词</td><td><b>environmental protection</b> 生态环境保护</td></tr>',
+    '<tr><td>看图词</td><td>vegetation coverage 植被覆盖率 · wild animals 野生动物 · green development 绿色发展</td></tr>',
+    '<tr><td>图意</td><td>两项数据年年上升 → 生态环境越来越好</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-lead" style="margin:9px 0 0"><b>只用首尾两年，中间年份不用写：</b></p>',
+    '<table class="kq-tbl"><thead><tr><th>指标</th><th>2017</th><th>2025</th><th>怎么写</th></tr></thead><tbody>',
+    '<tr><td>植被覆盖率</td><td>21.6%</td><td>25.2%</td><td>went up from 21.6% to 25.2%</td></tr>',
+    '<tr><td>野生动物</td><td>36.5 万只</td><td>64.7 万只</td><td>increased from 365,000 to 647,000</td></tr>',
+    '</tbody></table>',
+    '<div class="kq-sub2">中文思路（三段，和 B 栏骨架同一套）</div>',
+    '<ol class="kq-pri">',
+    '<li><b>第一段 描述图</b>：两项都上升；各给一个“起点 → 终点”数字；补一句这是好事。</li>',
+    '<li><b>第二段 两条原因</b>：First 政府保护（种树、建自然公园）；Second 人们环保意识提高（绿色生活、不买野生动物制品、企业用清洁能源）。</li>',
+    '<li><b>第三段 结论</b>：环境越来越好；小行动也有大作用；继续努力。</li>',
+    '</ol>',
+    '<div class="kq-sub2">范文（简单词版，全篇 162 词）</div>',
+    '<pre class="kq-code">' + [
+      '<span class="hl">As is clearly shown in the chart,</span> the vegetation coverage and the number of wild animals in China <span class="hl">kept rising from</span> 2017 <span class="hl">to</span> 2025. The coverage rate <span class="hl">went up from</span> 21.6% <span class="hl">to</span> 25.2%. At the same time, the number of wild animals <span class="hl">increased from</span> 365,000 <span class="hl">to</span> 647,000. This is good news for both people and nature.',
+      '',
+      '<span class="hl">Two main reasons can explain this change.</span> <span class="hl">First,</span> the government has made great efforts to protect the environment. It has planted more trees and set up more nature parks. <span class="hl">Second,</span> more and more people care about green development. They choose to live a green life and stay away from wild animal products. Many companies are also using clean energy to reduce pollution. Thanks to these actions, more wild animals have found safe homes.',
+      '',
+      '<span class="hl">In conclusion,</span> the figures show that our environment is getting better and better. Small actions can make a big difference. We should keep working hard to make our country greener and more beautiful.'
+    ].join('\n') + '</pre>',
+    '<div class="kq-sub2">逐句背（8 句，背熟就会写任何涨跌图）</div>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>①</td><td>As is clearly shown in the chart, ... kept rising from 2017 to 2025.<small>如图所示，……从 2017 到 2025 持续上升。（开头句）</small></td></tr>',
+    '<tr><td>②</td><td>The coverage rate went up from 21.6% to 25.2%.<small>覆盖率从 21.6% 升到 25.2%。</small></td></tr>',
+    '<tr><td>③</td><td>At the same time, the number of wild animals increased from 365,000 to 647,000.<small>同时，野生动物数量从 36.5 万只增加到 64.7 万只。</small></td></tr>',
+    '<tr><td>④</td><td>Two main reasons can explain this change.<small>两个主要原因可以解释这个变化。（过渡句）</small></td></tr>',
+    '<tr><td>⑤</td><td>First, the government has made great efforts to protect the environment. It has planted more trees and set up more nature parks.<small>第一，政府大力保护环境：种更多树、建更多自然公园。</small></td></tr>',
+    '<tr><td>⑥</td><td>Second, more and more people care about green development. They choose to live a green life and stay away from wild animal products.<small>第二，越来越多人关心绿色发展：过绿色生活、不买野生动物制品。</small></td></tr>',
+    '<tr><td>⑦</td><td>In conclusion, the figures show that our environment is getting better and better.<small>总之，数据表明我们的环境越来越好。（结论句）</small></td></tr>',
+    '<tr><td>⑧</td><td>We should keep working hard to make our country greener and more beautiful.<small>我们应继续努力，让国家更绿更美。（建议句）</small></td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>生词只有 8 个：</b>coverage 覆盖率 · rise 上升 · increase 增加 · government 政府 · environment 环境 · plant trees 种树 · clean energy 清洁能源 · reduce pollution 减少污染。<b>万能规律：</b>①④⑦ 三句连接句一字不改，任何“上升/下降”的图表都能套；换图只换指标名和首尾两个数字。下降就把 rising 换成 falling、went up 换成 went down、increased 换成 decreased。</p>',
+    '<p class="kq-note red"><b>今晚就做：</b>小作文先背 ①②③④⑧⑩ 六句，再补 ⑤⑥⑦⑨；大作文先背 ①②③④⑦⑧ 六句，再补 ⑤⑥。默写一遍、对一遍，两篇合计 25 分钟。</p>',
+    '</section>',
+
     /* ---------- C. 最后 6 天怎么用 ---------- */
     '<section class="kq-card" id="kq-plan">',
     '<h3><span class="kq-n">C</span>考前 5 天 · 资料分配<span class="kq-tag">照这个走</span></h3>',
@@ -3982,7 +4072,7 @@ window.__bootGz = function () {
   }
 
   var TABS = [
-    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-plan', '资料分配'],
+    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-yc', '预测作文'], ['kq-plan', '资料分配'],
     ['kq-zkz', '准考证'], ['kq-list', '必带清单'], ['kq-time', '当天时间轴'],
     ['kq-rule', '考场红线'], ['kq-sheet', '答题卡'], ['kq-risk', '突发情况'], ['kq-off', '官方入口']
   ];
