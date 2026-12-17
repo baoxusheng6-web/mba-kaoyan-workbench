@@ -828,6 +828,8 @@
 .kq-tbl td { padding: 7px 8px 7px 0; border-top: 1px solid #eef2f7; color: #334155; vertical-align: top; line-height: 1.65; }
 .kq-tbl td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: #1e293b; font-weight: 600; }
 .kq-tbl small { display: block; color: #64748b; font-size: 11.5px; margin-top: 2px; line-height: 1.65; }
+.kq-tbl.kq-t3 th:first-child { width: 104px; }
+.kq-tbl.kq-t3 td:first-child { white-space: normal; line-height: 1.55; }
 .kq-list { margin: 0; padding: 0; list-style: none; }
 .kq-list li { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px dashed #e8eef6; font-size: 12.8px; line-height: 1.65; color: #334155; }
 .kq-list li:first-child { border-top: 0; padding-top: 0; }
@@ -2426,7 +2428,7 @@ Yours sincerely, Li Ming</div><div class="essay-cn">亲爱的朋友们：
   var nav = document.getElementById('mainnav');
   if (!nav) return;
   var toast = document.getElementById('toast');
-  var VER = '30';           /* 改数据文件后递增，强制刷新缓存 */
+  var VER = '31';           /* 改数据文件后递增，强制刷新缓存 */
   var i;
 
   /* 一级导航：补充三个入口（管综写作带 hot 标记） */
@@ -3736,6 +3738,90 @@ window.__bootGz = function () {
 
   var CARDS = [
 
+    /* ---------- 0. 押题预测（按 2021–2026 真题频次） ---------- */
+    '<section class="kq-card" id="kq-yd">',
+    '<h3 class="kq-red"><span class="kq-n">押</span>押题预测：英语二 + 管综<span class="kq-tag hot">按 6 年真题频次</span></h3>',
+    '<p class="kq-lead"><b>先把话说清楚：</b>没有人能押中 80% 的<b>原题</b>——那都是卖课话术。但把 2021–2026 六年真题的题型、体裁、话题做频次统计，圈出最可能考的<b>考点范围</b>，范围覆盖 80% 是能做到的。下面每条都标了依据（出现次数），只用来查漏，不用来赌题。</p>',
+
+    '<div class="kq-sub2">一、英语二（100 分）</div>',
+
+    '<p class="kq-lead" style="margin:8px 0 4px"><b>小作文（10 分）· 体裁频次</b>（2021–2026 共 6 年）</p>',
+    '<table class="kq-tbl kq-t3"><thead><tr><th>体裁</th><th style="width:64px">出现</th><th>真题 / 判断</th></tr></thead><tbody>',
+    '<tr><td>邀请信（介绍活动 + 邀请）</td><td>3 / 6</td><td>2021 线上会议、2022 美食节、2025 短剧；<b>最高频</b></td></tr>',
+    '<tr><td>建议 / 二选一</td><td>1 / 6</td><td>2023 艺术展还是机器人展 → 给建议 + 理由</td></tr>',
+    '<tr><td>计划 + 征求意见</td><td>1 / 6</td><td>2024 古镇老宅保护调查</td></tr>',
+    '<tr><td>分享 / 回应类</td><td>1 / 6</td><td>2026 感谢分享视频 + 追问细节</td></tr>',
+    '<tr><td>道歉 / 咨询 / 投诉 / 通知</td><td>0 / 6</td><td>六年没考，但大纲常备，各背一句开头即可</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>判断：</b>今年最可能还是<b>「活动邀请（介绍 + 邀请）」</b>或<b>「建议 / 计划 + 征求意见」</b>——正是「预测作文」栏那两篇和「作文模板」B 栏覆盖的。话题池：读书周、健康周、文化体验、校园美食/艺术节、读书分享、志愿活动、AI 与学习。动作：任选一题，用 <b>I am writing to … / It will be held on … / I hope you can …</b> 三句先搭骨架。</p>',
+
+    '<p class="kq-lead" style="margin:10px 0 4px"><b>大作文（15 分）· 图表类型频次</b></p>',
+    '<table class="kq-tbl kq-t3"><thead><tr><th>图表 / 形态</th><th style="width:64px">出现</th><th>真题 / 判断</th></tr></thead><tbody>',
+    '<tr><td>柱状图 / 条形图</td><td>5 / 6</td><td>2021 锻炼方式、2022 快递量、2024 劳动课、2025 老年休闲、2026 儿童户外</td></tr>',
+    '<tr><td>折线图</td><td>1 / 6</td><td>2023 健康素养（2012–2021）</td></tr>',
+    '<tr><td>静态占比（调查 / 排名）</td><td>4 / 6</td><td>2021、2024、2025、2026：几个选项各占百分之几</td></tr>',
+    '<tr><td>多年变化（趋势）</td><td>2 / 6</td><td>2022 快递量、2023 健康素养：从某年到某年上升</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>判断：</b>今年 <b>柱状图 / 条形图</b>概率约 85%；内容上<b>静态占比类约 65%</b>、<b>动态变化类约 35%</b>。话题池：健康与运动、绿色环保、消费与网购、教育 / 劳动实践、休闲与文化。两套首段各背一句就够：<br>静态：<b>The bar chart shows the results of a survey on ___. ___ ranks first at ___%, followed by ___ at ___%.</b><br>动态：<b>As is shown in the chart, ___ rose from ___ in ___ to ___ in ___.</b></p>',
+
+    '<p class="kq-lead" style="margin:10px 0 4px"><b>翻译（15 分）· 近 6 年主题</b></p>',
+    '<table class="kq-tbl"><tbody>',
+    '<tr><td>2021</td><td>和陌生人交谈提升情绪（社会心理）</td></tr>',
+    '<tr><td>2022</td><td>绘画的意外效果（艺术 / 心态）</td></tr>',
+    '<tr><td>2023</td><td>诗歌的力量（文学）</td></tr>',
+    '<tr><td>2024</td><td>农贸市场的魅力（生活 / 经济）</td></tr>',
+    '<tr><td>2025</td><td>对话中的沉默（社会心理 / 交际）</td></tr>',
+    '<tr><td>2026</td><td>穿着影响心理（日常心理 / 行为）</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>判断：</b>题材贴近生活、偏<b>社会心理 / 行为 / 文化 / 健康</b>，很少硬核科技。做法：先断句（找连词、从句），代词还原，再逐句译；拿不准的词按上下文译意思，别留空。五类易考点：长难句拆分、代词指代、词性转换、被动语态、熟词僻义。</p>',
+
+    '<p class="kq-lead" style="margin:10px 0 4px"><b>阅读 40 分 / 新题型 10 分 / 完形 10 分</b></p>',
+    '<ul class="kq-list">',
+    '<li class="kq-ok"><span class="kq-ico">R</span><span><b>阅读 4 篇主题预测</b><small>六年真题主题：职场技能、AI / 算法、健康医疗、环境城市、消费经济、文化教育、社会心理。预测分布：① 科技 / AI 与数字生活；② 职场 / 教育 / 技能；③ 健康 / 心理 / 行为；④ 环境 / 城市 / 文化 / 消费。看到不熟主题别慌，按四步杀定位。</small></span></li>',
+    '<li class="kq-warn"><span class="kq-ico">N</span><span><b>新题型两种轮流考</b><small>2021、2022、2025 考「小标题对应」；2023、2024、2026 考「信息匹配」——各占 3/6，今年都可能。小标题题读每段首尾句选标题；匹配题先在题干圈人名、数字、专有名词再回文定位。</small></span></li>',
+    '<li class="kq-ok"><span class="kq-ico">C</span><span><b>完形 10 分</b><small>优先拿逻辑词（but / however / because / although）和固定搭配的分；生词多不要纠缠，控制在 15 分钟内。</small></span></li>',
+    '</ul>',
+
+    '<div class="kq-sub2">二、管综（200 分）</div>',
+
+    '<p class="kq-lead" style="margin:8px 0 4px"><b>数学 75 分 · 题型频次</b>（2021–2026 共 149 道收录题）</p>',
+    '<table class="kq-tbl kq-t3"><thead><tr><th>题型</th><th style="width:56px">题量</th><th>判断 / 今年可能怎么考</th></tr></thead><tbody>',
+    '<tr><td>几何（平面 + 立体）</td><td>23</td><td><b>S 级</b>：阴影面积、相似、圆柱圆锥、球与外接</td></tr>',
+    '<tr><td>应用题</td><td>23</td><td><b>S 级</b>：工程、浓度、行程、利润、比例</td></tr>',
+    '<tr><td>排列组合与概率</td><td>19</td><td><b>S 级</b>：相邻 / 不相邻、分组分配、独立重复、摸球</td></tr>',
+    '<tr><td>函数与最值</td><td>15</td><td><b>S 级</b>：二次函数动轴动区间、均值不等式</td></tr>',
+    '<tr><td>数列</td><td>10</td><td>A 级：等差等比基本量、递推构造</td></tr>',
+    '<tr><td>整数与式</td><td>9</td><td>A 级：整除余数、不定方程、质数、绝对值</td></tr>',
+    '<tr><td>解析几何</td><td>8</td><td>A 级：直线与圆、弦长、对称点</td></tr>',
+    '<tr><td>方程与不等式</td><td>5</td><td>B 级：判别式、分式不等式、根与系数</td></tr>',
+    '<tr><td>数据分析</td><td>1</td><td>B 级：均值方差、图表读取（低频，别花太多时间）</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>判断：</b>前四类（几何、应用题、排列概率、函数最值）占 80/149 ≈ 54%，是绝对主力；八类合计覆盖 99%。<b>条件充分性判断</b>固定考 10 题：先单独看条件(1)、再看(2)、最后才联合，答案 C 不要漏；A / B / C / D / E 一般分布均衡。</p>',
+
+    '<p class="kq-lead" style="margin:10px 0 4px"><b>逻辑 60 分 · 题型频次</b>（6 年共 179 题）</p>',
+    '<table class="kq-tbl kq-t3"><thead><tr><th>题型</th><th style="width:60px">题量</th><th>预测今年配额</th></tr></thead><tbody>',
+    '<tr><td>推论</td><td>67（37%）</td><td><b>10–12 题</b>（最大头，细节推断 + 主旨）</td></tr>',
+    '<tr><td>支持</td><td>36（20%）</td><td><b>5–6 题</b>（补前提、举例子、排除他因）</td></tr>',
+    '<tr><td>综合</td><td>26（15%）</td><td><b>4–5 题</b>（多知识点组合）</td></tr>',
+    '<tr><td>削弱</td><td>21（12%）</td><td><b>3–4 题</b>（另有他因、因果倒置、样本问题）</td></tr>',
+    '<tr><td>分析推理</td><td>19（11%）</td><td><b>3–5 题</b>（排序、匹配、分组；放最后做）</td></tr>',
+    '<tr><td>解释 / 假设 / 评价</td><td>5 / 4 / 1</td><td>各 0–1 题（低频，看懂题就会）</td></tr>',
+    '</tbody></table>',
+
+    '<p class="kq-lead" style="margin:10px 0 4px"><b>写作 65 分 · 近 6 年真题主题</b></p>',
+    '<table class="kq-tbl"><thead><tr><th>年份</th><th>论证有效性分析（30 分）</th><th>论说文（35 分）</th></tr></thead><tbody>',
+    '<tr><td>2021</td><td>眼见未必为实（认识论）</td><td>道德教育 + 科学教育（教育）</td></tr>',
+    '<tr><td>2022</td><td>无私奉献能否成为社会道德精神（道德）</td><td>鸟类进化：优化结构 + 舍弃（取舍）</td></tr>',
+    '<tr><td>2023</td><td>老年人应继续工作（老龄化）</td><td>领导如指挥乐队（管理 / 领导）</td></tr>',
+    '<tr><td>2024</td><td>人才培养 vs 引进（管理）</td><td>发散思维（创新）</td></tr>',
+    '<tr><td>2025</td><td>前见与沟通障碍（认知 / 沟通）</td><td>渴望被认可 → 接受评价标准（认同）</td></tr>',
+    '<tr><td>2026</td><td>以租代买消费（消费 / 经济）</td><td>球员路径 vs 观众全景视角（视角）</td></tr>',
+    '</tbody></table>',
+    '<p class="kq-note"><b>论证有效性分析 预测：</b>仍是“看似有理”的议论文，话题绕<b>社会热点 / 管理 / 消费 / 认知</b>。漏洞就那 6 类：概念混淆、以偏概全、强加因果、数字 / 百分比误推、非黑即白、类比不当。每个漏洞背一句“指出 + 分析”，考场套 4 个点即 24 分起。<br><b>论说文 预测：</b>寓言哲理 + 社会现象材料，不考大词。今年最可能的立意方向：<b>取舍与选择、全局与局部（视角）、创新与规则、合作与竞争、长期与短期、自我认知与他人评价</b>。准备 5 个分论点角度（个人 / 组织 / 社会、短期 / 长期、内因 / 外因），任何材料都能凑 3 段。</p>',
+
+    '<p class="kq-note red"><b>关于“押中 80%”：</b>上面清单本身就是按六年真题频次圈出的“80% 考点范围”——把每条都能说出做法，就算押中；但<b>原题一字不差不可能押中</b>，谁承诺这个都别信。<b>两天用法：</b>12/17 晚 90 分钟：英语小作文邀请 + 建议各默 1 遍；大作文静态图、动态图各写 1 段开头。12/18 上午 90 分钟：数学 8 类题型各翻 1 道错题；逻辑只回看推论、支持两类；两篇写作各列 3 条提纲。<b>12/19 考前只翻本页和错题，不做新题。</b></p>',
+    '</section>',
+
     /* ---------- A. 英语阅读：四步杀 + 八大原则 ---------- */
     '<section class="kq-card" id="kq-en1">',
     '<h3 class="kq-red"><span class="kq-n">A</span>阅读：四步杀 + 八大原则<span class="kq-tag hot">40 分 / 要 28+</span></h3>',
@@ -4072,7 +4158,7 @@ window.__bootGz = function () {
   }
 
   var TABS = [
-    ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-yc', '预测作文'], ['kq-plan', '资料分配'],
+    ['kq-yd', '押题预测'], ['kq-en1', '阅读四步'], ['kq-en2', '作文模板'], ['kq-yc', '预测作文'], ['kq-plan', '资料分配'],
     ['kq-zkz', '准考证'], ['kq-list', '必带清单'], ['kq-time', '当天时间轴'],
     ['kq-rule', '考场红线'], ['kq-sheet', '答题卡'], ['kq-risk', '突发情况'], ['kq-off', '官方入口']
   ];
